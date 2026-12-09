@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bolle med Ost – Bollejagten</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+    <a href="index.html" class="logo-link">
+        <img src="logo_2.png" alt="Bolle med Ost logo" class="logo">
+    </a>
+    <nav>
+        <ul class="menu">
+            <li><a href="index.html" class="aktiv">Bollejagten</a></li>
+            <li><a href="kort.html">BMO-kortet</a></li>
+            <li><a href="steder.html">Alle steder</a></li>
+            <li><a href="noerdet.html">Det nørdede hjørne</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+    <!-- ===== 1. FORSIDE ===== -->
+    <section id="forside" class="sektion">
+        <p class="lille-overskrift">En hyldest til Danmarks brødkultur</p>
+        <h1>Bollejagten</h1>
+        <p>
+            Vi har jagtet over 120 boller med ost siden 2022.
+            Svar på 3 til 6 spørgsmål, og vi finder de steder, der passer bedst til dig.
+        </p>
+        <button id="start-knap" class="knap">Start jagten →</button>
+        <p class="lille-tekst">Jo flere spørgsmål du svarer på, jo skarpere bliver jagten.</p>
+    </section>
+
+    <!-- ===== 2. SPØRGSMÅL (skjult indtil jagten starter) ===== -->
+    <section id="quiz" class="sektion" hidden>
+
+        <p id="spoergsmaal-taeller">Spørgsmål 1 af 6</p>
+        <div class="fremskridt">
+            <div id="fremskridt-fyld" class="fremskridt-fyld"></div>
+        </div>
+
+        <!-- Spørgsmål 1: Område -->
+        <div class="spoergsmaal" data-nr="1" data-noegle="omraade">
+            <h2>Hvor skal jagten foregå?</h2>
+            <div class="svar-muligheder">
+                <button class="svar-knap" data-svar="københavn">København</button>
+                <button class="svar-knap" data-svar="aarhus">Aarhus</button>
+                <button class="svar-knap" data-svar="andet">Resten af Danmark</button>
+                <button class="svar-knap" data-svar="alle">Jeg rejser gerne ✈️</button>
+            </div>
+        </div>
+
+        <!-- Spørgsmål 2: Ostetype -->
+        <div class="spoergsmaal" data-nr="2" data-noegle="ost" hidden>
+            <h2>Hvilken ost er du?</h2>
+            <div class="svar-muligheder">
+                <button class="svar-knap" data-svar="gammel knas">Gammel Knas</button>
+                <button class="svar-knap" data-svar="vesterhavsost">Vesterhavsost</button>
+                <button class="svar-knap" data-svar="comté">Comté</button>
+                <button class="svar-knap" data-svar="danbo">Danbo</button>
+                <button class="svar-knap" data-svar="alle">Overrask mig</button>
+            </div>
+        </div>
+
+        <!-- Spørgsmål 3: Hvad vægter brugeren højest -->
+        <div class="spoergsmaal" data-nr="3" data-noegle="vigtigst" hidden>
+            <h2>Hvad betyder mest for dig?</h2>
+            <div class="svar-muligheder">
+                <button class="svar-knap" data-svar="bolle">Bollen 🥖</button>
+                <button class="svar-knap" data-svar="ost">Osten 🧀</button>
+                <button class="svar-knap" data-svar="smor">Smørret 🧈</button>
+                <button class="svar-knap" data-svar="sodt">Det søde ved siden af 🥐</button>
+            </div>
+        </div>
+
+        <!-- Spørgsmål 4: Pris (valgfrit) -->
+        <div class="spoergsmaal" data-nr="4" data-noegle="pris" hidden>
+            <h2>Hvad må din BMO koste?</h2>
+            <div class="svar-muligheder">
+                <button class="svar-knap" data-svar="30">Under 30 kr</button>
+                <button class="svar-knap" data-svar="40">Op til 40 kr</button>
+                <button class="svar-knap" data-svar="999">Over 40 kr er fint</button>
+                <button class="svar-knap" data-svar="alle">Pris er ligegyldig</button>
+            </div>
+        </div>
+
+        <!-- Spørgsmål 5: Kaffe (valgfrit) – vælger BMO-score eller KIT-score -->
+        <div class="spoergsmaal" data-nr="5" data-noegle="kaffe" hidden>
+            <h2>Skal der kaffe til?</h2>
+            <div class="svar-muligheder">
+                <button class="svar-knap" data-svar="kit">Ja, hele kittet ☕</button>
+                <button class="svar-knap" data-svar="bmo">Nej, bare bollen</button>
+            </div>
+        </div>
+
+        <!-- Spørgsmål 6: Minimumscore (valgfrit) -->
+        <div class="spoergsmaal" data-nr="6" data-noegle="kraesen" hidden>
+            <h2>Hvor kræsen er du?</h2>
+            <div class="svar-muligheder">
+                <button class="svar-knap" data-svar="0">Jeg spiser alt 😋</button>
+                <button class="svar-knap" data-svar="4">Det skal være godt</button>
+                <button class="svar-knap" data-svar="5">Kun det allerbedste 👑</button>
+            </div>
+        </div>
+
+        <!-- Vises først, når der er svaret på 3 spørgsmål -->
+        <div id="afslut-boks" class="afslut-boks" hidden>
+            <p>Du har svaret nok til at finde dine steder. Vil du stoppe her?</p>
+            <button id="afslut-knap" class="knap">Afslut jagten nu</button>
+        </div>
+
+        <button id="tilbage-knap" class="knap knap-sekundaer">← Tilbage</button>
+    </section>
+
+    <!-- ===== 3. RESULTAT ===== -->
+    <section id="resultat" class="sektion" hidden>
+        <p class="lille-overskrift">Jagten er slut – dit bedste fund</p>
+        <p id="match-procent" class="match-procent">92%</p>
+        <h2 id="match-navn">Navn på sted</h2>
+        <p id="match-bydel">Bydel</p>
+
+        <div class="personlighed">
+            <p>Du er en …</p>
+            <p id="personlighed-titel" class="personlighed-titel">Comté-snob</p>
+            <p id="personlighed-tekst">Beskrivelse af personligheden</p>
+        </div>
+
+        <div class="diagram-boks">
+            <canvas id="delscore-diagram"></canvas>
+        </div>
+
+        <ul class="fakta">
+            <li>BMO-score: <strong id="match-bmo-score">–</strong></li>
+            <li>KIT-score: <strong id="match-kit-score">–</strong></li>
+            <li>Ost: <strong id="match-ost">–</strong></li>
+            <li>Pris for en BMO: <strong id="match-pris">–</strong></li>
+        </ul>
+
+        <div class="knap-raekke">
+            <a id="match-instagram" href="#" target="_blank" class="knap">Læs anmeldelsen</a>
+            <a id="match-karakter" href="steder.html#giv-karakter" class="knap knap-sekundaer">Giv din karakter</a>
+        </div>
+
+        <!-- 2.–5. pladsen. JavaScript viser 2 til 4 ekstra steder, så der i alt er 3–5 fund -->
+        <h3 id="andre-overskrift">Dine andre fund</h3>
+        <ol id="andre-match" class="andre-match" start="2">
+            <!-- JavaScript indsætter <li> her, fx:
+                 <li><strong>Berta</strong>, Aarhus · 87% match</li> -->
+        </ol>
+
+        <div class="knap-raekke">
+            <a id="se-paa-kort" href="kort.html?jagt=1" class="knap">Se dine fund på kortet 🗺️</a>
+            <button id="del-knap" class="knap knap-sekundaer">Del din jagt</button>
+        </div>
+
+        <button id="proev-igen-knap" class="knap knap-sekundaer">Start en ny jagt</button>
+    </section>
+
+</main>
+
+<footer class="bund">
+    <p>Følg med på <a href="https://www.instagram.com/bolle.med.ost/" target="_blank">@bolle.med.ost</a></p>
+    <p>Data: Bolle med Ost · bedømt siden 2022</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="js/bollejagten.js"></script>
+</body>
+</html>

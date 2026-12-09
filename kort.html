@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bolle med Ost – BMO-kortet</title>
+
+    <!-- Leaflet (kortbibliotek) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+    <a href="index.html" class="logo-link">
+        <img src="logo_2.png" alt="Bolle med Ost logo" class="logo">
+    </a>
+    <nav>
+        <ul class="menu">
+            <li><a href="index.html">Bollejagten</a></li>
+            <li><a href="kort.html" class="aktiv">BMO-kortet</a></li>
+            <li><a href="steder.html">Alle steder</a></li>
+            <li><a href="noerdet.html">Det nørdede hjørne</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+    <section class="sektion">
+        <p class="lille-overskrift">Bollemap</p>
+        <h1>BMO-kortet</h1>
+        <p>Her er alle de steder, vi har smagt en bolle med ost. Tryk på et sted for at se, hvad det fik.</p>
+    </section>
+
+    <section class="sektion kort-sektion">
+
+        <!-- Knapper, der flytter kortet -->
+        <div class="hop-knapper">
+            <button type="button" id="knap-kbh" class="hop-knap">København</button>
+            <button type="button" id="knap-aarhus" class="hop-knap">Aarhus</button>
+            <button type="button" id="knap-danmark" class="hop-knap">Hele Danmark</button>
+        </div>
+
+        <!-- Filtre -->
+        <div class="kort-filtre">
+            <div>
+                <label for="kort-score">Score</label>
+                <select id="kort-score">
+                    <option value="0">Alle</option>
+                    <option value="4">4 eller mere</option>
+                    <option value="5">5 eller mere</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="kort-ost">Ost</label>
+                <select id="kort-ost">
+                    <option value="alle">Alle oste</option>
+                    <!-- JavaScript indsætter ostetyper her -->
+                </select>
+            </div>
+
+            <div class="afkryds">
+                <input type="checkbox" id="kun-jagt">
+                <label for="kun-jagt">Vis kun mine fund fra Bollejagten</label>
+            </div>
+        </div>
+
+        <p id="kort-antal">Henter steder …</p>
+
+        <!-- Selve kortet. Leaflet tegner i denne div -->
+        <div id="kort" class="kort"></div>
+
+        <!-- Forklaring af farverne -->
+        <ul class="signatur">
+            <li><span class="prik score-top"></span> Score 5 eller mere</li>
+            <li><span class="prik score-god"></span> Score 4 til 4,9</li>
+            <li><span class="prik score-lav"></span> Score under 4</li>
+            <li><span class="prik jagt-fund"></span> Dit fund fra Bollejagten</li>
+        </ul>
+    </section>
+
+</main>
+
+<footer class="bund">
+    <p>Følg med på <a href="https://www.instagram.com/bolle.med.ost/" target="_blank">@bolle.med.ost</a></p>
+    <p>Kortdata © OpenStreetMap-bidragydere</p>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="kort.js"></script>
+</body>
+</html>
