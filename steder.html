@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bolle med Ost – Alle steder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+    <a href="index.html" class="logo-link">
+        <img src="logo_2.png" alt="Bolle med Ost logo" class="logo">
+    </a>
+    <nav>
+        <ul class="menu">
+            <li><a href="index.html">Find dit match</a></li>
+            <li><a href="kort.html">BMO-kortet</a></li>
+            <li><a href="steder.html" class="aktiv">Alle steder</a></li>
+            <li><a href="noerdet.html">Det nørdede hjørne</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+    <!-- ===== OVERSIGT OVER ALLE STEDER ===== -->
+    <section id="alle-steder" class="sektion">
+        <p class="lille-overskrift">Bollebasen</p>
+        <h1>Alle steder</h1>
+        <p>Alle de steder, vi har besøgt. Find den bedste, den billigste eller den nærmeste.</p>
+
+        <!-- Filtre -->
+        <form id="filter-form" class="filtre">
+            <label for="soeg">Søg</label>
+            <input type="search" id="soeg" placeholder="Fx Juno">
+
+            <label for="filter-bydel">Bydel / by</label>
+            <select id="filter-bydel">
+                <option value="alle">Alle</option>
+                <!-- JavaScript indsætter bydele her -->
+            </select>
+
+            <label for="filter-ost">Ost</label>
+            <select id="filter-ost">
+                <option value="alle">Alle</option>
+                <!-- JavaScript indsætter ostetyper her -->
+            </select>
+
+            <label for="sortering">Sortér efter</label>
+            <select id="sortering">
+                <option value="bmo_score">Højeste BMO-score</option>
+                <option value="kit_score">Højeste KIT-score</option>
+                <option value="pris_bmo">Billigste BMO</option>
+                <option value="besoegt_den">Nyeste besøg</option>
+            </select>
+        </form>
+
+        <p id="antal-steder">Viser 119 steder</p>
+
+        <!-- Listen med steder. JavaScript laver et <li> pr. sted, fx:
+             <li class="sted-kort">
+                 <h3>Juno</h3>
+                 <p>Østerbro · Comté · 35 kr</p>
+                 <p class="score">5,8</p>
+                 <a href="..." target="_blank">Læs anmeldelsen</a>
+             </li>
+        -->
+        <ul id="steder-liste" class="steder-liste"></ul>
+    </section>
+
+    <!-- ===== GIV DIN KARAKTER ===== -->
+    <section id="giv-karakter" class="sektion">
+        <h2>Giv din karakter</h2>
+        <p>Har du prøvet et af stederne? Giv din egen karakter fra 1 til 6, og se om du er enig med os.</p>
+
+        <form id="karakter-form">
+            <label for="karakter-sted">Sted</label>
+            <select id="karakter-sted" required>
+                <option value="">Vælg et sted</option>
+                <!-- JavaScript indsætter steder her -->
+            </select>
+
+            <label for="karakter-bolle">Bolle</label>
+            <input type="number" id="karakter-bolle" min="1" max="6" step="0.5" required>
+
+            <label for="karakter-smor">Smør</label>
+            <input type="number" id="karakter-smor" min="1" max="6" step="0.5" required>
+
+            <label for="karakter-ost">Ost</label>
+            <input type="number" id="karakter-ost" min="1" max="6" step="0.5" required>
+
+            <label for="karakter-kaffe">Kaffe</label>
+            <input type="number" id="karakter-kaffe" min="1" max="6" step="0.5" required>
+
+            <label for="karakter-sodt">Sødt</label>
+            <input type="number" id="karakter-sodt" min="1" max="6" step="0.5" required>
+
+            <button type="submit" class="knap">Send min karakter</button>
+        </form>
+
+        <p id="karakter-besked" class="besked"></p>
+
+        <!-- Sammenligning: BMO's score mod community'ets gennemsnit -->
+        <div id="sammenligning" class="sammenligning" hidden>
+            <div>
+                <p>BMO giver</p>
+                <p id="sammenligning-bmo" class="stor-score">–</p>
+            </div>
+            <div>
+                <p>Community'et giver</p>
+                <p id="sammenligning-community" class="stor-score">–</p>
+            </div>
+            <p id="sammenligning-antal">Baseret på 0 karakterer</p>
+        </div>
+    </section>
+
+    <!-- ===== FORESLÅ ET NYT STED (Should have) ===== -->
+    <section id="foreslaa" class="sektion">
+        <h2>Foreslå et nyt sted</h2>
+        <p>Kender du en bolle med ost, vi bare må prøve? Fortæl os om den.</p>
+
+        <form id="forslag-form">
+            <label for="forslag-navn">Stedets navn</label>
+            <input type="text" id="forslag-navn" required>
+
+            <label for="forslag-bydel">By eller bydel</label>
+            <input type="text" id="forslag-bydel" required>
+
+            <label for="forslag-hvorfor">Hvorfor skal vi prøve den?</label>
+            <textarea id="forslag-hvorfor" rows="4"></textarea>
+
+            <button type="submit" class="knap">Send forslag</button>
+        </form>
+
+        <p id="forslag-besked" class="besked"></p>
+    </section>
+
+</main>
+
+<footer class="bund">
+    <p>Følg med på <a href="https://www.instagram.com/bolle.med.ost/" target="_blank">@bolle.med.ost</a></p>
+    <p>Data: Bolle med Ost · bedømt siden 2022</p>
+</footer>
+
+<script src="js/steder.js"></script>
+</body>
+</html>

@@ -1,0 +1,712 @@
+/* =========================================================
+   Bolle med Ost – style.css
+   Mobil først: alt herunder er til telefonen.
+   Større skærme tilpasses i @media nederst.
+   ========================================================= */
+
+/* Skrifttyper fra Google Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap");
+
+/* ===== FARVER OG FASTE VÆRDIER =====
+   Ændrer I en farve her, ændres den på hele siden. */
+:root {
+    --orange: #F2672E;          /* BMO's orange fra logoet */
+    --orange-moerk: #B9480F;    /* Mørkere orange til tekst og links (bedre kontrast) */
+    --orange-lys: #FBD9C6;      /* Lys orange til baggrunde */
+    --creme: #F8F1E5;           /* Baggrundsfarven fra logoet */
+    --hvid: #FFFDF9;            /* Kort og bokse */
+    --brun: #2B1A10;            /* Tekstfarve: varm næsten-sort */
+    --graa: #6E5E52;            /* Mindre vigtig tekst */
+    --groen: #2F7A3E;           /* Succes-beskeder */
+    --roed: #B3261E;            /* Fejl-beskeder */
+
+    --skrift-overskrift: "Fredoka", sans-serif;
+    --skrift-tekst: "Nunito", sans-serif;
+
+    --rund: 16px;               /* Runde hjørner */
+    --skygge: 0 4px 14px rgba(43, 26, 16, 0.08);
+}
+
+/* ===== NULSTILLING ===== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Sørger for, at hidden altid skjuler – også hvis en klasse giver display */
+[hidden] {
+    display: none !important;
+}
+
+body {
+    font-family: var(--skrift-tekst);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--brun);
+    background-color: var(--creme);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: var(--orange-moerk);
+    font-weight: 700;
+}
+
+/* ===== OVERSKRIFTER ===== */
+h1, h2, h3 {
+    font-family: var(--skrift-overskrift);
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+}
+
+h1 {
+    font-size: 2.2rem;
+    color: var(--orange);
+}
+
+h2 {
+    font-size: 1.6rem;
+}
+
+h3 {
+    font-size: 1.2rem;
+    margin-top: 1.5rem;
+}
+
+p {
+    margin-bottom: 1rem;
+}
+
+.lille-overskrift {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--graa);
+    margin-bottom: 0.25rem;
+}
+
+/* ===== HEADER OG MENU ===== */
+.top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    background-color: var(--creme);
+    border-bottom: 2px solid var(--orange-lys);
+}
+
+.logo {
+    width: 80px;
+    height: 80px;
+}
+
+.menu {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.menu a {
+    display: block;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    text-decoration: none;
+    color: var(--brun);
+    font-weight: 600;
+}
+
+.menu a:hover {
+    background-color: var(--orange-lys);
+}
+
+/* Den side man er på */
+.menu a.aktiv {
+    background-color: var(--orange);
+    color: var(--brun);
+}
+
+/* ===== SEKTIONER ===== */
+main {
+    padding: 0 1rem;
+}
+
+.sektion {
+    max-width: 720px;
+    margin: 2rem auto;
+}
+
+/* Forsiden får mere luft og centreret tekst */
+#forside {
+    text-align: center;
+    padding: 2rem 0;
+}
+
+/* ===== KNAPPER ===== */
+.knap {
+    display: inline-block;
+    min-height: 48px;           /* Stort nok til en finger på mobilen */
+    padding: 0.75rem 1.5rem;
+    border: 2px solid var(--orange);
+    border-radius: 999px;
+    background-color: var(--orange);
+    color: var(--brun);
+    font-family: var(--skrift-overskrift);
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.15s, background-color 0.15s;
+}
+
+.knap:hover {
+    transform: translateY(-2px);
+}
+
+.knap-sekundaer {
+    background-color: transparent;
+    color: var(--orange-moerk);
+}
+
+.knap-sekundaer:hover {
+    background-color: var(--orange-lys);
+}
+
+.knap-raekke {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1rem 0;
+}
+
+.knap-raekke .knap {
+    flex: 1 1 140px;            /* Knapperne deler rækken og bryder pænt på mobil */
+}
+
+/* ===== QUIZ: FREMSKRIDTSBJÆLKE ===== */
+#spoergsmaal-taeller {
+    font-weight: 700;
+    color: var(--graa);
+    margin-bottom: 0.5rem;
+}
+
+.fremskridt {
+    width: 100%;
+    height: 12px;
+    background-color: var(--orange-lys);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+
+.fremskridt-fyld {
+    width: 20%;                 /* JavaScript ændrer bredden: 20%, 40% … 100% */
+    height: 100%;
+    background-color: var(--orange);
+    border-radius: 999px;
+    transition: width 0.3s ease;
+}
+
+/* ===== QUIZ: SPØRGSMÅL OG SVAR ===== */
+.spoergsmaal h2 {
+    margin-bottom: 1.5rem;
+}
+
+.svar-muligheder {
+    display: grid;
+    grid-template-columns: 1fr;  /* Én kolonne på mobil */
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.svar-knap {
+    min-height: 56px;
+    padding: 1rem;
+    border: 2px solid var(--orange-lys);
+    border-radius: var(--rund);
+    background-color: var(--hvid);
+    color: var(--brun);
+    font-family: var(--skrift-tekst);
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: var(--skygge);
+    transition: border-color 0.15s, transform 0.15s;
+}
+
+.svar-knap:hover {
+    border-color: var(--orange);
+    transform: translateY(-2px);
+}
+
+/* JavaScript kan give knappen klassen "valgt", når den er trykket */
+.svar-knap.valgt {
+    border-color: var(--orange);
+    background-color: var(--orange-lys);
+}
+
+/* ===== RESULTAT ===== */
+#resultat {
+    text-align: center;
+}
+
+.match-procent {
+    font-family: var(--skrift-overskrift);
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--orange);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+#match-bydel {
+    color: var(--graa);
+    font-weight: 600;
+}
+
+.personlighed {
+    margin: 1.5rem 0;
+    padding: 1.5rem;
+    background-color: var(--orange);
+    border-radius: var(--rund);
+    color: var(--brun);
+}
+
+.personlighed p {
+    margin-bottom: 0.25rem;
+}
+
+.personlighed-titel {
+    font-family: var(--skrift-overskrift);
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.andre-match {
+    text-align: left;
+    padding-left: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.andre-match li {
+    margin-bottom: 0.5rem;
+}
+
+/* ===== DIAGRAMMER =====
+   Chart.js skal have options: { maintainAspectRatio: false }
+   for at bruge højden herunder. */
+.diagram-boks {
+    position: relative;
+    height: 300px;
+    margin: 1.5rem 0;
+    padding: 1rem;
+    background-color: var(--hvid);
+    border-radius: var(--rund);
+    box-shadow: var(--skygge);
+}
+
+/* ===== FAKTA-LISTE ===== */
+.fakta {
+    list-style: none;
+    text-align: left;
+    margin: 1rem 0;
+    padding: 1rem 1.25rem;
+    background-color: var(--hvid);
+    border-radius: var(--rund);
+    box-shadow: var(--skygge);
+}
+
+.fakta li {
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--orange-lys);
+}
+
+.fakta li:last-child {
+    border-bottom: none;
+}
+
+/* ===== FORMULARER ===== */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin: 1rem 0;
+}
+
+label {
+    font-weight: 700;
+    margin-top: 0.5rem;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.6rem 0.8rem;
+    border: 2px solid var(--orange-lys);
+    border-radius: 12px;
+    background-color: var(--hvid);
+    color: var(--brun);
+    font-family: var(--skrift-tekst);
+    font-size: 1rem;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--orange);
+}
+
+form .knap {
+    margin-top: 1rem;
+}
+
+/* Beskeder efter man har sendt en formular.
+   JavaScript kan give klassen "succes" eller "fejl". */
+.besked {
+    font-weight: 700;
+}
+
+.besked.succes {
+    color: var(--groen);
+}
+
+.besked.fejl {
+    color: var(--roed);
+}
+
+/* ===== FILTRE PÅ "ALLE STEDER" ===== */
+.filtre {
+    padding: 1rem;
+    background-color: var(--hvid);
+    border-radius: var(--rund);
+    box-shadow: var(--skygge);
+}
+
+#antal-steder {
+    color: var(--graa);
+    font-weight: 600;
+    margin-top: 1rem;
+}
+
+/* ===== LISTE OVER STEDER ===== */
+.steder-liste {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;  /* Én kolonne på mobil */
+    gap: 1rem;
+}
+
+.sted-kort {
+    position: relative;
+    padding: 1.25rem;
+    background-color: var(--hvid);
+    border-radius: var(--rund);
+    box-shadow: var(--skygge);
+}
+
+.sted-kort h3 {
+    margin-top: 0;
+    margin-bottom: 0.25rem;
+    padding-right: 4rem;         /* Plads til scoren i hjørnet */
+}
+
+.sted-kort p {
+    color: var(--graa);
+    margin-bottom: 0.5rem;
+}
+
+/* Scoren som et rundt "stempel" i hjørnet, ligesom logoet */
+.sted-kort .score {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 3.5rem;
+    height: 3.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--orange);
+    color: var(--brun);
+    font-family: var(--skrift-overskrift);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+/* ===== SAMMENLIGNING: BMO MOD COMMUNITY ===== */
+.sammenligning {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    background-color: var(--hvid);
+    border-radius: var(--rund);
+    box-shadow: var(--skygge);
+    text-align: center;
+}
+
+.sammenligning p {
+    margin-bottom: 0.25rem;
+}
+
+.stor-score {
+    font-family: var(--skrift-overskrift);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--orange);
+}
+
+/* Teksten om antal karakterer går over begge kolonner */
+#sammenligning-antal {
+    grid-column: 1 / -1;
+    color: var(--graa);
+}
+
+/* ===== DET NØRDEDE HJØRNE ===== */
+.formel {
+    padding: 1rem;
+    background-color: var(--hvid);
+    border-left: 4px solid var(--orange);
+    border-radius: 8px;
+    font-family: "Courier New", monospace;
+    font-weight: 700;
+    overflow-x: auto;            /* Lange formler kan scrolles på mobil */
+}
+
+/* ===== FOOTER ===== */
+.bund {
+    margin-top: 3rem;
+    padding: 2rem 1rem;
+    background-color: var(--orange);
+    color: var(--brun);
+    text-align: center;
+}
+
+.bund a {
+    color: var(--brun);
+}
+
+.bund p {
+    margin-bottom: 0.25rem;
+}
+
+/* =========================================================
+   STØRRE SKÆRME (tablet og computer, fra 768px)
+   ========================================================= */
+/* ===== BOLLEJAGTEN ===== */
+.lille-tekst {
+    font-size: 0.9rem;
+    color: var(--graa);
+    margin-top: 1rem;
+}
+
+/* Boksen med "Afslut jagten nu" efter 3 spørgsmål */
+.afslut-boks {
+    margin: 1.5rem 0;
+    padding: 1rem 1.25rem;
+    background-color: var(--orange-lys);
+    border-radius: var(--rund);
+    text-align: center;
+}
+
+.afslut-boks p {
+    font-weight: 600;
+}
+
+/* De andre fund som kort i stedet for en almindelig liste */
+.andre-match {
+    list-style-position: inside;
+    padding-left: 0;
+}
+
+.andre-match li {
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.5rem;
+    background-color: var(--hvid);
+    border-radius: 12px;
+    box-shadow: var(--skygge);
+}
+
+/* ===== BMO-KORTET ===== */
+.kort-sektion {
+    max-width: 1000px;           /* Kortet må gerne være bredere end teksten */
+}
+
+/* Knapperne, der flytter kortet */
+.hop-knapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.hop-knap {
+    padding: 0.5rem 1rem;
+    border: 2px solid var(--orange);
+    border-radius: 999px;
+    background-color: var(--hvid);
+    color: var(--orange-moerk);
+    font-family: var(--skrift-overskrift);
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.hop-knap:hover {
+    background-color: var(--orange);
+    color: var(--hvid);
+}
+
+/* Filtrene står ved siden af hinanden og bryder pænt på mobilen */
+.kort-filtre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1rem;
+    padding: 1rem;
+    background-color: var(--hvid);
+    border-radius: var(--rund);
+    box-shadow: var(--skygge);
+}
+
+/* Afkrydsningsfeltet til "Vis kun mine fund" */
+.afkryds {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.afkryds input {
+    width: 24px;
+    min-height: 24px;
+}
+
+.afkryds label {
+    margin-top: 0;
+}
+
+/* Selve kortet */
+.kort {
+    width: 100%;
+    height: 450px;               /* Leaflet SKAL have en højde, ellers er kortet usynligt */
+    margin: 1rem 0;
+    border: 3px solid var(--orange);
+    border-radius: var(--rund);
+    box-shadow: var(--skygge);
+    z-index: 0;                  /* Holder kortet under menuen */
+}
+
+/* Nålen: en rund prik med en ost i midten */
+.bolle-naal {
+    border: 2px solid var(--hvid);
+    border-radius: 50%;
+    box-shadow: var(--skygge);
+    font-size: 16px;
+    line-height: 28px;
+    text-align: center;
+}
+
+/* Farven viser BMO-scoren – bruges både på nålene og i forklaringen */
+.score-top { background-color: var(--orange-moerk); }
+.score-god { background-color: var(--orange); }
+.score-lav { background-color: #D9C7B5; }
+.jagt-fund {
+    background-color: var(--orange-lys);
+    border: 3px solid var(--brun);
+}
+
+/* Forklaringen under kortet */
+.signatur {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    font-size: 0.9rem;
+}
+
+.signatur li {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.prik {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+}
+
+/* Popup-boksen, når man trykker på en nål */
+.leaflet-popup-content h3 {
+    margin: 0 0 0.25rem;
+    font-family: var(--skrift-overskrift);
+    font-size: 1.1rem;
+}
+
+.leaflet-popup-content p {
+    margin: 0 0 0.25rem;
+}
+
+.popup-score {
+    font-family: var(--skrift-overskrift);
+    font-weight: 700;
+    color: var(--orange-moerk);
+}
+
+/* ===== STØRRE SKÆRME ===== */
+@media (min-width: 768px) {
+
+    .top {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 1rem 2rem;
+    }
+
+    h1 {
+        font-size: 3rem;
+    }
+
+    /* To svarknapper ved siden af hinanden */
+    .svar-muligheder {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* Filtrene på to kolonner */
+    .filtre {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-items: center;
+        column-gap: 1rem;
+    }
+
+    .filtre label {
+        margin-top: 0;
+    }
+
+    /* To steder pr. række */
+    .steder-liste {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .diagram-boks {
+        height: 400px;
+    }
+
+    .kort {
+        height: 600px;
+    }
+}

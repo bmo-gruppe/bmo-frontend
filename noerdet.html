@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bolle med Ost – Det nørdede hjørne</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+    <a href="index.html" class="logo-link">
+        <img src="logo_2.png" alt="Bolle med Ost logo" class="logo">
+    </a>
+    <nav>
+        <ul class="menu">
+            <li><a href="index.html">Find dit match</a></li>
+            <li><a href="kort.html">BMO-kortet</a></li>
+            <li><a href="steder.html">Alle steder</a></li>
+            <li><a href="noerdet.html" class="aktiv">Det nørdede hjørne</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+    <section class="sektion">
+        <p class="lille-overskrift">Strengt videnskabeligt</p>
+        <h1>Det nørdede hjørne</h1>
+        <p>Her er tallene bag bollerne. Hvordan hænger pris og score sammen? Og hvilken bydel vinder?</p>
+    </section>
+
+    <!-- ===== PRIS MOD SCORE ===== -->
+    <section id="pris-score" class="sektion">
+        <h2>Får man mere for pengene?</h2>
+        <p>Hver prik er et sted. Jo længere til højre, jo dyrere. Jo højere oppe, jo bedre.</p>
+        <div class="diagram-boks">
+            <canvas id="pris-score-graf"></canvas>
+        </div>
+        <p id="pris-score-konklusion"><!-- JavaScript kan skrive en konklusion her --></p>
+    </section>
+
+    <!-- ===== BYDELE ===== -->
+    <section id="bydele" class="sektion">
+        <h2>Hvilken bydel har de bedste boller?</h2>
+        <p>Gennemsnitlig BMO-score pr. bydel.</p>
+        <div class="diagram-boks">
+            <canvas id="bydel-graf"></canvas>
+        </div>
+    </section>
+
+    <!-- ===== FORMLERNE ===== -->
+    <section id="formler" class="sektion">
+        <h2>Sådan regner vi scoren</h2>
+        <p>Hver kategori får en karakter fra 1 til 6. Bollen vejer altid tungest.</p>
+
+        <h3>BMO-score (bolle, smør og ost)</h3>
+        <p class="formel">
+            (3 × Bolle + 2 × Ost + 1 × Smør) / 6 − (højeste − laveste) / 12
+        </p>
+
+        <h3>KIT-score (hele oplevelsen)</h3>
+        <p class="formel">
+            (3 × Bolle + 2 × Ost + 2 × Sødt + 1 × Smør + 1 × Kaffe) / 9 − (højeste − laveste) / 18
+        </p>
+
+        <p>
+            Første del er et vægtet gennemsnit. Anden del er et strafpoint for ujævnhed,
+            så en fantastisk ost ikke kan redde en kedelig bolle.
+            Begge scorer rundes af til én decimal.
+        </p>
+
+        <!-- Eksempel -->
+        <h3>Eksempel: Hart, Frederiksberg</h3>
+        <ul class="fakta">
+            <li>Bolle 2 · Ost 5 · Smør 4 · Sødt 6 · Kaffe 2</li>
+            <li>BMO-score: (3·2 + 2·5 + 1·4) / 6 − (5 − 2) / 12 = 3,33 − 0,25 = <strong>3,1</strong></li>
+            <li>KIT-score: (3·2 + 2·5 + 2·6 + 1·4 + 1·2) / 9 − (6 − 2) / 18 = 3,78 − 0,22 = <strong>3,6</strong></li>
+        </ul>
+    </section>
+
+</main>
+
+<footer class="bund">
+    <p>Følg med på <a href="https://www.instagram.com/bolle.med.ost/" target="_blank">@bolle.med.ost</a></p>
+    <p>Data: Bolle med Ost · bedømt siden 2022</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="js/noerdet.js"></script>
+</body>
+</html>
