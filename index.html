@@ -14,10 +14,12 @@
     </a>
     <nav>
         <ul class="menu">
-            <li><a href="index.html" class="aktiv">Bollejagten</a></li>
+            <li><a href="index.html" class="aktiv" >Bollejagten</a></li>
             <li><a href="kort.html">BMO-kortet</a></li>
             <li><a href="steder.html">Alle steder</a></li>
+            <li><a href="karakter.html">Giv karakter</a></li>
             <li><a href="noerdet.html">Det nørdede hjørne</a></li>
+
         </ul>
     </nav>
 </header>
@@ -119,43 +121,53 @@
 
     <!-- ===== 3. RESULTAT ===== -->
     <section id="resultat" class="sektion" hidden>
-        <p class="lille-overskrift">Jagten er slut – dit bedste fund</p>
-        <p id="match-procent" class="match-procent">92%</p>
-        <h2 id="match-navn">Navn på sted</h2>
-        <p id="match-bydel">Bydel</p>
 
-        <div class="personlighed">
-            <p>Du er en …</p>
-            <p id="personlighed-titel" class="personlighed-titel">Comté-snob</p>
-            <p id="personlighed-tekst">Beskrivelse af personligheden</p>
+        <!-- Vises, hvis ingen steder passer til svarene -->
+        <div id="ingen-fund" hidden>
+            <h2>Ingen boller i fælden 😢</h2>
+            <p>Ingen steder passede til alle dine svar. Prøv igen og vær lidt mindre kræsen, eller vælg et andet område.</p>
         </div>
 
-        <div class="diagram-boks">
-            <canvas id="delscore-diagram"></canvas>
-        </div>
+        <!-- Alt om fundene. Skjules, hvis der ikke er nogen -->
+        <div id="fund-boks">
+            <p class="lille-overskrift">Jagten er slut – dit bedste fund</p>
+            <p id="match-procent" class="match-procent">–</p>
+            <h2 id="match-navn">Navn på sted</h2>
+            <p id="match-bydel">Bydel</p>
 
-        <ul class="fakta">
-            <li>BMO-score: <strong id="match-bmo-score">–</strong></li>
-            <li>KIT-score: <strong id="match-kit-score">–</strong></li>
-            <li>Ost: <strong id="match-ost">–</strong></li>
-            <li>Pris for en BMO: <strong id="match-pris">–</strong></li>
-        </ul>
+            <div class="personlighed">
+                <p>Du er en …</p>
+                <p id="personlighed-titel" class="personlighed-titel">Comté-snob</p>
+                <p id="personlighed-tekst">Beskrivelse af personligheden</p>
+            </div>
 
-        <div class="knap-raekke">
-            <a id="match-instagram" href="#" target="_blank" class="knap">Læs anmeldelsen</a>
-            <a id="match-karakter" href="steder.html#giv-karakter" class="knap knap-sekundaer">Giv din karakter</a>
-        </div>
+            <div class="diagram-boks">
+                <canvas id="delscore-diagram"></canvas>
+            </div>
 
-        <!-- 2.–5. pladsen. JavaScript viser 2 til 4 ekstra steder, så der i alt er 3–5 fund -->
-        <h3 id="andre-overskrift">Dine andre fund</h3>
-        <ol id="andre-match" class="andre-match" start="2">
-            <!-- JavaScript indsætter <li> her, fx:
-                 <li><strong>Berta</strong>, Aarhus · 87% match</li> -->
-        </ol>
+            <ul class="fakta">
+                <li>BMO-score: <strong id="match-bmo-score">–</strong></li>
+                <li>KIT-score: <strong id="match-kit-score">–</strong></li>
+                <li>Ost: <strong id="match-ost">–</strong></li>
+                <li>Pris for en BMO: <strong id="match-pris">–</strong></li>
+            </ul>
 
-        <div class="knap-raekke">
-            <a id="se-paa-kort" href="kort.html?jagt=1" class="knap">Se dine fund på kortet 🗺️</a>
-            <button id="del-knap" class="knap knap-sekundaer">Del din jagt</button>
+            <div class="knap-raekke">
+                <a id="match-instagram" href="#" target="_blank" class="knap">Læs anmeldelsen</a>
+                <a id="match-karakter" href="karakter.html" class="knap knap-sekundaer">Giv din karakter</a>
+            </div>
+
+            <!-- 2.–5. pladsen. JavaScript viser 2 til 4 ekstra steder, så der i alt er 3–5 fund -->
+            <h3 id="andre-overskrift">Dine andre fund</h3>
+            <ol id="andre-match" class="andre-match" start="2">
+                <!-- JavaScript indsætter <li> her, fx:
+                     <li><strong>Berta</strong>, Aarhus · 87% match</li> -->
+            </ol>
+
+            <div class="knap-raekke">
+                <a id="se-paa-kort" href="kort.html?jagt=1" class="knap">Se dine fund på kortet 🗺️</a>
+                <button id="del-knap" class="knap knap-sekundaer">Del din jagt</button>
+            </div>
         </div>
 
         <button id="proev-igen-knap" class="knap knap-sekundaer">Start en ny jagt</button>
@@ -169,6 +181,6 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script src="js/bollejagten.js"></script>
+<script src="bollejagten.js"></script>
 </body>
 </html>

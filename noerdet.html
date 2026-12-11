@@ -14,9 +14,10 @@
     </a>
     <nav>
         <ul class="menu">
-            <li><a href="index.html">Find dit match</a></li>
+            <li><a href="index.html">Bollejagten</a></li>
             <li><a href="kort.html">BMO-kortet</a></li>
             <li><a href="steder.html">Alle steder</a></li>
+            <li><a href="karakter.html">Giv karakter</a></li>
             <li><a href="noerdet.html" class="aktiv">Det nørdede hjørne</a></li>
         </ul>
     </nav>
@@ -28,6 +29,17 @@
         <p class="lille-overskrift">Strengt videnskabeligt</p>
         <h1>Det nørdede hjørne</h1>
         <p>Her er tallene bag bollerne. Hvordan hænger pris og score sammen? Og hvilken bydel vinder?</p>
+    </section>
+
+    <!-- ===== NØGLETAL ===== -->
+    <section id="noegletal" class="sektion">
+        <h2>BMO i tal</h2>
+        <ul class="noegletal">
+            <li><span id="tal-antal" class="tal">–</span> steder besøgt</li>
+            <li><span id="tal-gennemsnit" class="tal">–</span> i gennemsnit</li>
+            <li><span id="tal-hoejeste" class="tal">–</span> højeste score</li>
+            <li><span id="tal-billigste" class="tal">–</span> billigste bolle</li>
+        </ul>
     </section>
 
     <!-- ===== PRIS MOD SCORE ===== -->
@@ -43,9 +55,18 @@
     <!-- ===== BYDELE ===== -->
     <section id="bydele" class="sektion">
         <h2>Hvilken bydel har de bedste boller?</h2>
-        <p>Gennemsnitlig BMO-score pr. bydel.</p>
+        <p>Gennemsnitlig BMO-score pr. bydel. Kun bydele med mindst 3 steder er med, og tallet i parentes er antal steder.</p>
         <div class="diagram-boks">
             <canvas id="bydel-graf"></canvas>
+        </div>
+    </section>
+
+    <!-- ===== OSTETYPER ===== -->
+    <section id="ostetyper" class="sektion">
+        <h2>Hvilken ost giver den bedste bolle?</h2>
+        <p>Gennemsnitlig BMO-score pr. ostetype. Kun oste, der er brugt mindst 3 steder, er med.</p>
+        <div class="diagram-boks">
+            <canvas id="ost-graf"></canvas>
         </div>
     </section>
 
@@ -87,6 +108,6 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script src="js/noerdet.js"></script>
+<script src="noerdet.js"></script>
 </body>
 </html>

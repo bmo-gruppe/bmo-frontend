@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bolle med Ost – Giv din karakter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+    <a href="index.html" class="logo-link">
+        <img src="logo_2.png" alt="Bolle med Ost logo" class="logo">
+    </a>
+    <nav>
+        <ul class="menu">
+            <li><a href="index.html">Bollejagten</a></li>
+            <li><a href="kort.html">BMO-kortet</a></li>
+            <li><a href="steder.html">Alle steder</a></li>
+            <li><a href="karakter.html" class="aktiv">Giv karakter</a></li>
+            <li><a href="noerdet.html">Det nørdede hjørne</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+    <section class="sektion">
+        <p class="lille-overskrift">Din tur</p>
+        <h1>Giv din karakter</h1>
+        <p>Har du prøvet et af stederne? Giv din egen karakter fra 1 til 6, og se om du er enig med os.</p>
+    </section>
+
+    <!-- ===== GIV DIN KARAKTER ===== -->
+    <section id="giv-karakter" class="sektion">
+        <h2>Din karakter</h2>
+
+        <form id="karakter-form">
+            <label for="karakter-sted">Sted</label>
+            <select id="karakter-sted" required>
+                <option value="">Vælg et sted</option>
+                <!-- JavaScript indsætter steder her -->
+            </select>
+
+            <label for="karakter-bolle">Bolle</label>
+            <input type="number" id="karakter-bolle" min="1" max="6" step="0.5" required>
+
+            <label for="karakter-smor">Smør</label>
+            <input type="number" id="karakter-smor" min="1" max="6" step="0.5" required>
+
+            <label for="karakter-ost">Ost</label>
+            <input type="number" id="karakter-ost" min="1" max="6" step="0.5" required>
+
+            <label for="karakter-kaffe">Kaffe</label>
+            <input type="number" id="karakter-kaffe" min="1" max="6" step="0.5" required>
+
+            <label for="karakter-sodt">Sødt</label>
+            <input type="number" id="karakter-sodt" min="1" max="6" step="0.5" required>
+
+            <button type="submit" class="knap">Send min karakter</button>
+        </form>
+
+        <p id="karakter-besked" class="besked"></p>
+
+        <!-- Sammenligning: BMO's score mod community'ets gennemsnit -->
+        <div id="sammenligning" class="sammenligning" hidden>
+            <div>
+                <p>BMO giver</p>
+                <p id="sammenligning-bmo" class="stor-score">–</p>
+            </div>
+            <div>
+                <p>Community'et giver</p>
+                <p id="sammenligning-community" class="stor-score">–</p>
+            </div>
+            <p id="sammenligning-antal">Baseret på 0 karakterer</p>
+        </div>
+    </section>
+
+    <!-- ===== FORESLÅ ET NYT STED (Should have) ===== -->
+    <section id="foreslaa" class="sektion">
+        <h2>Foreslå et nyt sted</h2>
+        <p>Kender du en bolle med ost, vi bare må prøve? Fortæl os om den.</p>
+
+        <form id="forslag-form">
+            <label for="forslag-navn">Stedets navn</label>
+            <input type="text" id="forslag-navn" required>
+
+            <label for="forslag-bydel">By eller bydel</label>
+            <input type="text" id="forslag-bydel" required>
+
+            <label for="forslag-hvorfor">Hvorfor skal vi prøve den?</label>
+            <textarea id="forslag-hvorfor" rows="4"></textarea>
+
+            <button type="submit" class="knap">Send forslag</button>
+        </form>
+
+        <p id="forslag-besked" class="besked"></p>
+    </section>
+
+</main>
+
+<footer class="bund">
+    <p>Følg med på <a href="https://www.instagram.com/bolle.med.ost/" target="_blank">@bolle.med.ost</a></p>
+    <p>Data: Bolle med Ost · bedømt siden 2022</p>
+</footer>
+
+<script src="karakter.js"></script>
+</body>
+</html>
