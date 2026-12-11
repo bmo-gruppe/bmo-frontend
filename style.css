@@ -666,6 +666,36 @@ form .knap {
     font-weight: 700;
     color: var(--orange-moerk);
 }
+/* ===== NØGLETAL PÅ "DET NØRDEDE HJØRNE" ===== */
+.noegletal {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.noegletal li {
+    flex: 1 1 140px;
+    padding: 1rem;
+    background-color: var(--hvid);
+    border-radius: var(--rund);
+    box-shadow: var(--skygge);
+    text-align: center;
+}
+
+.noegletal .tal {
+    display: block;
+    font-family: var(--skrift-overskrift);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--orange-moerk);
+}
+
+/* ===== "VIS MERE"-KNAP PÅ "ALLE STEDER" ===== */
+.vis-mere-boks {
+    text-align: center;
+    margin-top: 1.5rem;
+}
 
 /* ===== STØRRE SKÆRME ===== */
 @media (min-width: 768px) {
