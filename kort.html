@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bolle med Ost – BMO-kortet</title>
 
-    <!-- Leaflet (kortbibliotek) -->
+    <!-- Leaflet -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -37,7 +37,7 @@
 
     <section class="sektion kort-sektion">
 
-        <!-- Knapper, der flytter kortet -->
+        <!-- Knapper der flytter kortet -->
         <div class="hop-knapper">
             <button type="button" id="knap-kbh" class="hop-knap">København</button>
             <button type="button" id="knap-aarhus" class="hop-knap">Aarhus</button>
@@ -74,7 +74,6 @@
         <!-- Selve kortet. Leaflet tegner i denne div -->
         <div id="kort" class="kort"></div>
 
-        <!-- Forklaring af farverne -->
         <ul class="signatur">
             <li><span class="prik score-top"></span> Score 5 eller mere</li>
             <li><span class="prik score-god"></span> Score 4 til 4,9</li>

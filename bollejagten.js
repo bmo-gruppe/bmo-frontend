@@ -1,15 +1,5 @@
-// =========================================================
-// Bollejagten – bollejagten.js
-// En quiz med 6 spørgsmål. Efter 3 svar kan man stoppe.
-// Svarene sendes til API'et som query-parametre, fx
-//   /jagt?omraade=københavn&ost=comté&vigtigst=bolle
-// API'et finder de 5 steder, der passer bedst, og her vises
-// det bedste fund med et Chart.js-diagram og de 4 andre fund.
-// =========================================================
-
 const API_URL = "http://localhost:3000";
 
-// ===== Elementer fra HTML =====
 const forside = document.querySelector("#forside");
 const bolleRegn = document.querySelector("#bolle-regn");
 const quiz = document.querySelector("#quiz");
@@ -26,12 +16,12 @@ const delTekst = document.querySelector("#del-tekst");
 const taeller = document.querySelector("#spoergsmaal-taeller");
 const fremskridtFyld = document.querySelector("#fremskridt-fyld");
 
-// Alle 6 spørgsmål (en NodeList, som vi kan bruge som et array)
+// Alle 6 spørgsmål
 const alleSpoergsmaal = document.querySelectorAll(".spoergsmaal");
 const ANTAL_SPOERGSMAAL = alleSpoergsmaal.length;
 const MINDST_ANTAL_SVAR = 3;
 
-// Resultat-elementer
+// Resultat
 const fundBoks = document.querySelector("#fund-boks");
 const ingenFund = document.querySelector("#ingen-fund");
 const matchProcent = document.querySelector("#match-procent");
@@ -48,15 +38,15 @@ const andreOverskrift = document.querySelector("#andre-overskrift");
 const andreMatch = document.querySelector("#andre-match");
 
 
-// ===== DATA =====
 
-// Brugerens svar gemmes i et objekt, fx { omraade: "aarhus", ost: "danbo", ... }
+
+// Brugerens svar gemmes i et objekt
 let svar = {};
 
-// Hvilket spørgsmål brugeren er på (1–6)
+// Hvilket spørgsmål brugeren er på
 let nuvaerende = 1;
 
-// Det bedste fund og diagrammet gemmes, så de kan bruges igen
+// Det bedste fund og diagrammet
 let bedsteFund = null;
 let diagram = null;
 
@@ -84,9 +74,7 @@ const personligheder = {
     }
 };
 
-
-// ===== EVENT LISTENERS =====
-
+// Eventlisteners
 startKnap.addEventListener("click", () => {
     forside.hidden = true;
     bolleRegn.hidden = true;   // Regnen stopper, når jagten går i gang
@@ -94,9 +82,7 @@ startKnap.addEventListener("click", () => {
     visSpoergsmaal();
 });
 
-// Hver svarknap i hvert spørgsmål får en click-listener.
-// Spørgsmålets "data-noegle" bliver navnet i svar-objektet,
-// og knappens "data-svar" bliver værdien
+// Hver svarknap i hvert spørgsmål får en click-listener
 alleSpoergsmaal.forEach((spoergsmaal) => {
     const noegle = spoergsmaal.getAttribute("data-noegle");
     const knapper = spoergsmaal.querySelectorAll(".svar-knap");
@@ -140,22 +126,19 @@ delKnap.addEventListener("click", () => {
     delJagt();
 });
 
-
-// ===== FUNKTIONER: QUIZZEN =====
-
-// Viser det spørgsmål, brugeren er på, og skjuler de andre
+// Viser det spørgsmål brugeren er på og skjuler de andre
 function visSpoergsmaal() {
     alleSpoergsmaal.forEach((spoergsmaal, index) => {
         spoergsmaal.hidden = index !== nuvaerende - 1;
     });
 
     taeller.textContent = "Spørgsmål " + nuvaerende + " af " + ANTAL_SPOERGSMAAL;
+
     // Bjælken fyldes fx 3 af 6 = 50 %
     const procent = (nuvaerende / ANTAL_SPOERGSMAAL) * 100;
     fremskridtFyld.setAttribute("style", "width: " + procent + "%");
 
-    // "Afslut jagten nu" vises, når der er svaret på mindst 3 spørgsmål,
-    // altså fra spørgsmål 4 og frem
+    // "Afslut jagten nu" vises, når der er svaret på mindst 3 spørgsmål
     afslutBoks.hidden = nuvaerende <= MINDST_ANTAL_SVAR;
 }
 
@@ -184,9 +167,6 @@ function nulstil() {
     forside.hidden = false;
     bolleRegn.hidden = false;
 }
-
-
-// ===== FUNKTIONER: RESULTATET =====
 
 // Sender svarene til API'et og viser resultatet
 function findBoller() {
@@ -269,7 +249,7 @@ function visBedsteFund(sted, ost) {
 
 // Søjlediagram med stedets 5 delkarakterer
 function tegnDiagram(sted) {
-    // Er der allerede et diagram fra en tidligere jagt, fjernes det først
+
     if (diagram !== null) {
         diagram.destroy();
     }
@@ -311,7 +291,7 @@ function tegnDiagram(sted) {
 function visAndreFund(fund) {
     andreMatch.innerHTML = "";
 
-    // Starter ved 1, fordi plads 0 er det bedste fund
+    // Starter ved 1 fordi plads 0 er det bedste fund
     for (let i = 1; i < fund.length; i++) {
         const sted = fund[i];
 
@@ -332,13 +312,13 @@ function visAndreFund(fund) {
     andreOverskrift.hidden = fund.length < 2;
 }
 
-// Gemmer id'erne på fundene, så kort.js kan vise dem på kortet
+// Gemmer id'erne på fundene så kort.js kan vise dem på kortet
 function gemTilKortet(fund) {
     const ider = fund.map((sted) => sted.id);
     localStorage.setItem("bollejagtFund", JSON.stringify(ider));
 }
 
-// Viser en kort tekst om jagten, som man kan kopiere og dele
+// Viser en kort tekst om jagten som man kan kopiere og dele
 function delJagt() {
     const tekst = "Min Bollejagt fandt " + bedsteFund.Navn + " (" + bedsteFund.By + ") – "
         + bedsteFund.match_procent + "% match! 🧀 Find din på @bolle.med.ost";
@@ -347,7 +327,6 @@ function delJagt() {
     delTekst.hidden = false;
 }
 
-// "5.8" → "5,8"
 function formaterTal(tal) {
     return Number(tal).toFixed(1).replace(".", ",");
 }

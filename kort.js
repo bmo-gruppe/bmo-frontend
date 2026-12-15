@@ -1,9 +1,3 @@
-// =========================================================
-// BMO-kortet – kort.js
-// Henter stederne fra vores API og viser dem som nåle på et kort.
-// Når man ændrer et filter, tegnes nålene forfra.
-// =========================================================
-
 const API_URL = "http://localhost:3000";
 
 // ===== Elementer fra HTML =====
@@ -16,19 +10,18 @@ const kbhKnap = document.querySelector("#knap-kbh");
 const aarhusKnap = document.querySelector("#knap-aarhus");
 const danmarkKnap = document.querySelector("#knap-danmark");
 
-// Alle steder fra API'et gemmes her, når de er hentet
+// Alle steder fra APIet gemmes her når de er hentet
 let alleSteder = [];
 
-// Id'er på de steder, brugeren fandt i Bollejagten (gemt af bollejagten.js)
+// Id'er på de steder brugeren fandt i Bollejagten (gemt af bollejagten.js)
 let jagtFund = [];
 const gemteFund = localStorage.getItem("bollejagtFund");
 if (gemteFund !== null) {
     jagtFund = JSON.parse(gemteFund);
 }
 
-
-// ===== 1. OPRET KORTET =====
-// Kortet starter over København (midtpunkt og zoom)
+// Opret Kortet
+// Kortet starter over København
 const kort = L.map("kort").setView([55.6867, 12.5700], 12);
 
 // Selve kortbilledet kommer fra OpenStreetMap
@@ -40,8 +33,7 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
 // Et lag til nålene, så vi kan fjerne dem alle på én gang
 const naaleLag = L.layerGroup().addTo(kort);
 
-
-// ===== 2. HENT DATA FRA API'ET =====
+// Hent data fra API'et
 // Stederne til nålene
 fetch(API_URL + "/steder")
     .then((response) => response.json())
@@ -56,7 +48,7 @@ fetch(API_URL + "/steder")
 
 
 // Fylder ost-dropdown'en med alle ostetyper.
-// API'et (/oste) sender dem allerede uden dubletter og i alfabetisk rækkefølge
+// API'et sender dem allerede uden dubletter og i alfabetisk rækkefølge
 function fyldOstDropdown() {
     fetch(API_URL + "/oste")
         .then((response) => response.json())
@@ -85,7 +77,7 @@ function tegnNaale() {
     let antal = 0;
 
     for (const sted of alleSteder) {
-        // MySQL sender decimaltal som tekst, fx "5.8", så de laves om til tal
+        // MySQL sender decimaltal som tekst så de laves om til tal
         const score = Number(sted.BMO_Score);
         const erJagtFund = jagtFund.includes(sted.id);
 
@@ -94,7 +86,7 @@ function tegnNaale() {
         const passerOst = valgtOst === "alle" || sted.Oste_type === valgtOst;
         const passerJagt = !kunJagt || erJagtFund;
 
-        // Nålen tegnes kun, hvis stedet passer til alle filtrene
+        // Nålen tegnes kun hvis stedet passer til alle filtrene
         if (passerScore && passerOst && passerJagt) {
             const naal = L.marker([Number(sted.lat), Number(sted.lng)], {
                 icon: lavIkon(score, erJagtFund)
@@ -113,7 +105,7 @@ function tegnNaale() {
     }
 }
 
-// Laver nålen: en rund prik med en ost. Farven viser scoren (se CSS)
+// Laver nålen: en rund prik med en bolle. Farven viser scoren (se CSS)
 function lavIkon(score, erJagtFund) {
     let klasse = "score-lav";
 
@@ -134,7 +126,7 @@ function lavIkon(score, erJagtFund) {
     });
 }
 
-// Laver indholdet i popup-boksen med DOM-elementer
+// Laver indholdet i popup-boksen med DOM elementer
 function lavPopup(sted) {
     const boks = document.createElement("div");
 
@@ -173,10 +165,8 @@ function lavPopup(sted) {
 // Fyld ost-dropdown'en, når siden åbner
 fyldOstDropdown();
 
-
-// ===== 4. EVENT LISTENERS =====
-
-// Filtrene: tegn nålene igen, når et filter ændres
+// Eventlisteners
+// Filtrene: tegn nålene igen når et filter ændres
 scoreSelect.addEventListener("change", tegnNaale);
 ostSelect.addEventListener("change", tegnNaale);
 kunJagtCheckbox.addEventListener("change", tegnNaale);

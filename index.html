@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
 <!-- Bolle-regn i baggrunden. JavaScript fylder den med boller -->
 <div id="bolle-regn" class="bolle-regn"></div>
 
@@ -28,7 +29,7 @@
 
 <main>
 
-    <!-- ===== 1. FORSIDE ===== -->
+    <!-- Forside -->
     <section id="forside" class="sektion">
         <p class="lille-overskrift">En hyldest til Danmarks brødkultur</p>
         <h1>Bollejagten</h1>
@@ -40,7 +41,7 @@
         <p class="lille-tekst">Jo flere spørgsmål du svarer på, jo skarpere bliver jagten.</p>
     </section>
 
-    <!-- ===== 2. SPØRGSMÅL (skjult indtil jagten starter) ===== -->
+    <!-- Spørgsmål -->
     <section id="quiz" class="sektion" hidden>
 
         <p id="spoergsmaal-taeller">Spørgsmål 1 af 6</p>
@@ -93,7 +94,7 @@
             </div>
         </div>
 
-        <!-- Spørgsmål 5: Kaffe (valgfrit) – vælger BMO-score eller KIT-score -->
+        <!-- Spørgsmål 5: Kaffe (valgfrit) -->
         <div class="spoergsmaal" data-nr="5" data-noegle="kaffe" hidden>
             <h2>Skal der kaffe til?</h2>
             <div class="svar-muligheder">
@@ -112,7 +113,7 @@
             </div>
         </div>
 
-        <!-- Vises først, når der er svaret på 3 spørgsmål -->
+        <!-- Vises først når der er svaret på 3 spørgsmål -->
         <div id="afslut-boks" class="afslut-boks" hidden>
             <p>Du har svaret nok til at finde dine steder. Vil du stoppe her?</p>
             <button id="afslut-knap" class="knap">Afslut jagten nu</button>
@@ -121,16 +122,16 @@
         <button id="tilbage-knap" class="knap knap-sekundaer">← Tilbage</button>
     </section>
 
-    <!-- ===== 3. RESULTAT ===== -->
+    <!-- Resultat -->
     <section id="resultat" class="sektion" hidden>
 
-        <!-- Vises, hvis ingen steder passer til svarene -->
+        <!-- Vises hvis ingen steder passer til svarene -->
         <div id="ingen-fund" hidden>
             <h2>Ingen boller i fælden 😢</h2>
             <p>Ingen steder passede til alle dine svar. Prøv igen og vær lidt mindre kræsen, eller vælg et andet område.</p>
         </div>
 
-        <!-- Alt om fundene. Skjules, hvis der ikke er nogen -->
+        <!-- Alt om fundene Skjules, hvis der ikke er nogen -->
         <div id="fund-boks">
             <p class="lille-overskrift">Jagten er slut – dit bedste fund</p>
             <p id="match-procent" class="match-procent">–</p>
@@ -159,7 +160,7 @@
                 <a id="match-karakter" href="karakter.html" class="knap knap-sekundaer">Giv din karakter</a>
             </div>
 
-            <!-- 2.–5. pladsen. JavaScript viser 2 til 4 ekstra steder, så der i alt er 3–5 fund -->
+            <!-- JavaScript viser 2 til 4 ekstra steder, så der i alt er 3–5 fund -->
             <h3 id="andre-overskrift">Dine andre fund</h3>
             <ol id="andre-match" class="andre-match" start="2">
                 <!-- JavaScript indsætter <li> her, fx:
