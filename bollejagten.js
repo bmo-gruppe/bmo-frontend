@@ -11,6 +11,7 @@ const API_URL = "http://localhost:3000";
 
 // ===== Elementer fra HTML =====
 const forside = document.querySelector("#forside");
+const bolleRegn = document.querySelector("#bolle-regn");
 const quiz = document.querySelector("#quiz");
 const resultat = document.querySelector("#resultat");
 
@@ -20,6 +21,7 @@ const afslutBoks = document.querySelector("#afslut-boks");
 const afslutKnap = document.querySelector("#afslut-knap");
 const proevIgenKnap = document.querySelector("#proev-igen-knap");
 const delKnap = document.querySelector("#del-knap");
+const delTekst = document.querySelector("#del-tekst");
 
 const taeller = document.querySelector("#spoergsmaal-taeller");
 const fremskridtFyld = document.querySelector("#fremskridt-fyld");
@@ -87,6 +89,7 @@ const personligheder = {
 
 startKnap.addEventListener("click", () => {
     forside.hidden = true;
+    bolleRegn.hidden = true;   // Regnen stopper, når jagten går i gang
     quiz.hidden = false;
     visSpoergsmaal();
 });
@@ -104,9 +107,9 @@ alleSpoergsmaal.forEach((spoergsmaal) => {
 
             // Marker den valgte knap (og fjern markeringen fra de andre)
             knapper.forEach((andenKnap) => {
-                andenKnap.classList.remove("valgt");
+                andenKnap.setAttribute("class", "svar-knap");
             });
-            knap.classList.add("valgt");
+            knap.setAttribute("class", "svar-knap valgt");
 
             naesteSpoergsmaal();
         });
@@ -121,6 +124,7 @@ tilbageKnap.addEventListener("click", () => {
         // Fra spørgsmål 1 går man tilbage til forsiden
         quiz.hidden = true;
         forside.hidden = false;
+        bolleRegn.hidden = false;
     }
 });
 
@@ -146,7 +150,9 @@ function visSpoergsmaal() {
     });
 
     taeller.textContent = "Spørgsmål " + nuvaerende + " af " + ANTAL_SPOERGSMAAL;
-    fremskridtFyld.style.width = (nuvaerende / ANTAL_SPOERGSMAAL) * 100 + "%";
+    // Bjælken fyldes fx 3 af 6 = 50 %
+    const procent = (nuvaerende / ANTAL_SPOERGSMAAL) * 100;
+    fremskridtFyld.setAttribute("style", "width: " + procent + "%");
 
     // "Afslut jagten nu" vises, når der er svaret på mindst 3 spørgsmål,
     // altså fra spørgsmål 4 og frem
@@ -169,13 +175,14 @@ function nulstil() {
     nuvaerende = 1;
 
     document.querySelectorAll(".svar-knap").forEach((knap) => {
-        knap.classList.remove("valgt");
+        knap.setAttribute("class", "svar-knap");
     });
 
-    delKnap.textContent = "Del din jagt";
+    delTekst.hidden = true;
     resultat.hidden = true;
     quiz.hidden = true;
     forside.hidden = false;
+    bolleRegn.hidden = false;
 }
 
 
@@ -331,13 +338,13 @@ function gemTilKortet(fund) {
     localStorage.setItem("bollejagtFund", JSON.stringify(ider));
 }
 
-// Kopierer en kort tekst om jagten, som man kan dele
+// Viser en kort tekst om jagten, som man kan kopiere og dele
 function delJagt() {
     const tekst = "Min Bollejagt fandt " + bedsteFund.Navn + " (" + bedsteFund.By + ") – "
         + bedsteFund.match_procent + "% match! 🧀 Find din på @bolle.med.ost";
 
-    navigator.clipboard.writeText(tekst);
-    delKnap.textContent = "Kopieret – indsæt den, hvor du vil dele ✔";
+    delTekst.textContent = tekst;
+    delTekst.hidden = false;
 }
 
 // "5.8" → "5,8"
