@@ -7,6 +7,8 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<!-- Bolle-regn i baggrunden. JavaScript fylder den med boller -->
+<div id="bolle-regn" class="bolle-regn"></div>
 
 <header class="top">
     <a href="index.html" class="logo-link">
@@ -168,6 +170,9 @@
                 <a id="se-paa-kort" href="kort.html?jagt=1" class="knap">Se dine fund på kortet 🗺️</a>
                 <button id="del-knap" class="knap knap-sekundaer">Del din jagt</button>
             </div>
+
+            <p id="del-tekst" class="del-tekst" hidden></p>
+
         </div>
 
         <button id="proev-igen-knap" class="knap knap-sekundaer">Start en ny jagt</button>
@@ -181,6 +186,7 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="bolleregn.js"></script>
 <script src="bollejagten.js"></script>
 </body>
 </html>

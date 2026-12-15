@@ -90,15 +90,21 @@ function visListe() {
     // Tøm listen, før de nye steder sættes ind
     stederListe.innerHTML = "";
 
-    // .slice(0, antalVist) giver et nyt array med de første steder
-    const synligeSteder = alleSteder.slice(0, antalVist);
-
     // Sorterer man efter KIT-score, viser kortene KIT-scoren
     const visKit = sorteringSelect.value === "kit_score";
 
-    for (const sted of synligeSteder) {
+    // Hvor mange steder der faktisk vises: antalVist, men aldrig flere end der er
+    let antalPaaSiden = antalVist;
+    if (antalPaaSiden > alleSteder.length) {
+        antalPaaSiden = alleSteder.length;
+    }
+
+    // En almindelig for-løkke, der kun går til og med det sidste synlige sted
+    for (let i = 0; i < antalPaaSiden; i++) {
+        const sted = alleSteder[i];
+
         const li = document.createElement("li");
-        li.classList.add("sted-kort");
+        li.setAttribute("class", "sted-kort");
 
         const navn = document.createElement("h3");
         navn.textContent = sted.Navn;
@@ -112,7 +118,7 @@ function visListe() {
         info.textContent = sted.By + " · " + sted.Oste_type + " · " + prisTekst;
 
         const score = document.createElement("p");
-        score.classList.add("score");
+        score.setAttribute("class", "score");
         if (visKit) {
             score.textContent = formaterScore(sted.KIT_Score);
         } else {
@@ -138,11 +144,11 @@ function visListe() {
     } else if (alleSteder.length === 1) {
         antalSteder.textContent = "Viser 1 sted";
     } else {
-        antalSteder.textContent = "Viser " + synligeSteder.length + " af " + alleSteder.length + " steder";
+        antalSteder.textContent = "Viser " + antalPaaSiden + " af " + alleSteder.length + " steder";
     }
 
     // Knappen skjules, når alle steder er vist
-    if (synligeSteder.length < alleSteder.length) {
+    if (antalPaaSiden < alleSteder.length) {
         visMereKnap.hidden = false;
     } else {
         visMereKnap.hidden = true;

@@ -18,6 +18,12 @@ const kaffeInput = document.querySelector("#karakter-kaffe");
 const sodtInput = document.querySelector("#karakter-sodt");
 const karakterBesked = document.querySelector("#karakter-besked");
 
+const forslagForm = document.querySelector("#forslag-form");
+const forslagNavn = document.querySelector("#forslag-navn");
+const forslagBydel = document.querySelector("#forslag-bydel");
+const forslagHvorfor = document.querySelector("#forslag-hvorfor");
+const forslagBesked = document.querySelector("#forslag-besked");
+
 const sammenligning = document.querySelector("#sammenligning");
 const bmoTal = document.querySelector("#sammenligning-bmo");
 const communityTal = document.querySelector("#sammenligning-community");
@@ -37,8 +43,7 @@ fetch(API_URL + "/steder?sorter=navn")
     })
     .catch((fejl) => {
         console.log(fejl);
-        karakterBesked.textContent = "Kunne ikke hente stederne. Kører backenden på port 3000?";
-        karakterBesked.classList.add("fejl");
+        visBesked(karakterBesked, "Kunne ikke hente stederne. Kører backenden på port 3000?", "fejl");
     });
 
 
@@ -69,11 +74,11 @@ karakterForm.addEventListener("submit", (event) => {
         .then((svar) => {
             // API'et sender enten { besked: ... } eller { fejl: ... }
             if (svar.fejl) {
-                visBesked(svar.fejl, "fejl");
+                visBesked(karakterBesked, svar.fejl, "fejl");
                 return;
             }
 
-            visBesked(svar.besked, "succes");
+            visBesked(karakterBesked, svar.besked, "succes");
             karakterForm.reset();
             stedSelect.value = karakter.sted_id;   // Behold det valgte sted efter reset
 
@@ -82,7 +87,41 @@ karakterForm.addEventListener("submit", (event) => {
         })
         .catch((fejl) => {
             console.log(fejl);
-            visBesked("Noget gik galt. Prøv igen.", "fejl");
+            visBesked(karakterBesked, "Noget gik galt. Prøv igen.", "fejl");
+        });
+});
+
+
+// ===== SEND ET FORSLAG TIL ET NYT STED (POST) =====
+forslagForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const forslag = {
+        navn: forslagNavn.value,
+        bydel: forslagBydel.value,
+        hvorfor: forslagHvorfor.value
+    };
+
+    fetch(API_URL + "/forslag", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(forslag)
+    })
+        .then((response) => response.json())
+        .then((svar) => {
+            if (svar.fejl) {
+                visBesked(forslagBesked, svar.fejl, "fejl");
+                return;
+            }
+
+            visBesked(forslagBesked, svar.besked, "succes");
+            forslagForm.reset();
+        })
+        .catch((fejl) => {
+            console.log(fejl);
+            visBesked(forslagBesked, "Noget gik galt. Prøv igen.", "fejl");
         });
 });
 
@@ -121,10 +160,10 @@ function visSammenligning(stedId) {
         });
 }
 
-// Viser en grøn (succes) eller rød (fejl) besked under formularen
-function visBesked(tekst, type) {
-    karakterBesked.textContent = tekst;
-    karakterBesked.classList.remove("succes");
-    karakterBesked.classList.remove("fejl");
-    karakterBesked.classList.add(type);
+// Viser en grøn (succes) eller rød (fejl) besked under en formular.
+// "element" er det <p>, beskeden skal stå i.
+// setAttribute erstatter hele class-attributten, fx "besked fejl"
+function visBesked(element, tekst, type) {
+    element.textContent = tekst;
+    element.setAttribute("class", "besked " + type);
 }

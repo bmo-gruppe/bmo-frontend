@@ -4,7 +4,7 @@
 // Når man ændrer et filter, tegnes nålene forfra.
 // =========================================================
 
-const API_URL = "http://localhost:3000/steder";
+const API_URL = "http://localhost:3000";
 
 // ===== Elementer fra HTML =====
 const scoreSelect = document.querySelector("#kort-score");
@@ -41,12 +41,12 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
 const naaleLag = L.layerGroup().addTo(kort);
 
 
-// ===== 2. HENT STEDERNE FRA API'ET =====
-fetch(API_URL)
+// ===== 2. HENT DATA FRA API'ET =====
+// Stederne til nålene
+fetch(API_URL + "/steder")
     .then((response) => response.json())
     .then((data) => {
         alleSteder = data;
-        fyldOstDropdown();
         tegnNaale();
     })
     .catch((fejl) => {
@@ -55,27 +55,24 @@ fetch(API_URL)
     });
 
 
-// ===== 3. FUNKTIONER =====
-
-// Fylder ost-dropdown'en med alle ostetyper (uden dubletter)
+// Fylder ost-dropdown'en med alle ostetyper.
+// API'et (/oste) sender dem allerede uden dubletter og i alfabetisk rækkefølge
 function fyldOstDropdown() {
-    const oste = [];
-
-    for (const sted of alleSteder) {
-        if (!oste.includes(sted.Oste_type)) {
-            oste.push(sted.Oste_type);
-        }
-    }
-
-    oste.sort();
-
-    for (const ost of oste) {
-        const option = document.createElement("option");
-        option.value = ost;
-        option.textContent = ost;
-        ostSelect.appendChild(option);
-    }
+    fetch(API_URL + "/oste")
+        .then((response) => response.json())
+        .then((oste) => {
+            for (const ost of oste) {
+                const option = document.createElement("option");
+                option.value = ost.Oste_type;
+                option.textContent = ost.Oste_type;
+                ostSelect.appendChild(option);
+            }
+        })
+        .catch((fejl) => {
+            console.log(fejl);
+        });
 }
+
 
 // Tegner nålene for de steder, der passer til filtrene
 function tegnNaale() {
@@ -92,27 +89,28 @@ function tegnNaale() {
         const score = Number(sted.BMO_Score);
         const erJagtFund = jagtFund.includes(sted.id);
 
-        // Spring stedet over, hvis det ikke passer til filtrene
-        if (score < minScore) {
-            continue;
-        }
-        if (valgtOst !== "alle" && sted.Oste_type !== valgtOst) {
-            continue;
-        }
-        if (kunJagt && !erJagtFund) {
-            continue;
-        }
+        // Passer stedet til alle tre filtre?
+        const passerScore = score >= minScore;
+        const passerOst = valgtOst === "alle" || sted.Oste_type === valgtOst;
+        const passerJagt = !kunJagt || erJagtFund;
 
-        const naal = L.marker([Number(sted.lat), Number(sted.lng)], {
-            icon: lavIkon(score, erJagtFund)
-        });
+        // Nålen tegnes kun, hvis stedet passer til alle filtrene
+        if (passerScore && passerOst && passerJagt) {
+            const naal = L.marker([Number(sted.lat), Number(sted.lng)], {
+                icon: lavIkon(score, erJagtFund)
+            });
 
-        naal.bindPopup(lavPopup(sted));
-        naal.addTo(naaleLag);
-        antal++;
+            naal.bindPopup(lavPopup(sted));
+            naal.addTo(naaleLag);
+            antal++;
+        }
     }
 
-    antalTekst.textContent = "Viser " + antal + " steder på kortet";
+    if (antal === 1) {
+        antalTekst.textContent = "Viser 1 sted på kortet";
+    } else {
+        antalTekst.textContent = "Viser " + antal + " steder på kortet";
+    }
 }
 
 // Laver nålen: en rund prik med en ost. Farven viser scoren (se CSS)
@@ -131,8 +129,8 @@ function lavIkon(score, erJagtFund) {
 
     return L.divIcon({
         className: "bolle-naal " + klasse,
-        html: "🧀",
-        iconSize: [32, 32]
+        html: '<img src="bolle.svg" alt="">',
+        iconSize: [36, 36]
     });
 }
 
@@ -147,7 +145,7 @@ function lavPopup(sted) {
     bydel.textContent = sted.By;
 
     const score = document.createElement("p");
-    score.classList.add("popup-score");
+    score.setAttribute("class", "popup-score");
     score.textContent = "BMO-score: " + sted.BMO_Score;
 
     let prisTekst = "pris ukendt";
@@ -171,6 +169,9 @@ function lavPopup(sted) {
 
     return boks;
 }
+
+// Fyld ost-dropdown'en, når siden åbner
+fyldOstDropdown();
 
 
 // ===== 4. EVENT LISTENERS =====

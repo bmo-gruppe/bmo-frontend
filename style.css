@@ -1,7 +1,7 @@
 /* =========================================================
    Bolle med Ost – style.css
-   Mobil først: alt herunder er til telefonen.
-   Større skærme tilpasses i @media nederst.
+   Computer først: alt herunder er til store skærme.
+   Mobiltelefonen tilpasses i @media nederst.
    ========================================================= */
 
 /* Skrifttyper fra Google Fonts */
@@ -39,7 +39,12 @@
     display: none !important;
 }
 
+/* Siden er altid mindst lige så høj som skærmen (100vh).
+   main fylder resten, så footeren altid står helt nederst */
 body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
     font-family: var(--skrift-tekst);
     font-size: 1rem;
     line-height: 1.6;
@@ -65,7 +70,7 @@ h1, h2, h3 {
 }
 
 h1 {
-    font-size: 2.2rem;
+    font-size: 3rem;
     color: var(--orange);
 }
 
@@ -92,12 +97,14 @@ p {
 }
 
 /* ===== HEADER OG MENU ===== */
+/* Logo til venstre og menu til højre */
 .top {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
+    justify-content: space-between;
     align-items: center;
     gap: 0.75rem;
-    padding: 1rem;
+    padding: 1rem 2rem;
     background-color: var(--creme);
     border-bottom: 2px solid var(--orange-lys);
 }
@@ -136,6 +143,7 @@ p {
 
 /* ===== SEKTIONER ===== */
 main {
+    flex: 1;
     padding: 0 1rem;
 }
 
@@ -144,10 +152,37 @@ main {
     margin: 2rem auto;
 }
 
-/* Forsiden får mere luft og centreret tekst */
 #forside {
+    max-width: 960px;            /* Bredere end de andre sektioner */
     text-align: center;
-    padding: 2rem 0;
+    padding: 1rem 0;
+}
+
+/* Større tekst på forsiden, så den fylder mere på skærmen */
+#forside .lille-overskrift {
+    font-size: 1.1rem;
+}
+
+#forside h1 {
+    font-size: 4.75rem;
+    margin-bottom: 0.75rem;
+}
+
+#forside p {
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+#forside .knap {
+    font-size: 1.4rem;
+    padding: 0.8rem 2.25rem;
+    margin: 0.5rem 0;
+}
+
+#forside .lille-tekst {
+    font-size: 1.05rem;
+    font-weight: 400;
+    margin-top: 0.5rem;
 }
 
 /* ===== KNAPPER ===== */
@@ -223,7 +258,7 @@ main {
 
 .svar-muligheder {
     display: grid;
-    grid-template-columns: 1fr;  /* Én kolonne på mobil */
+    grid-template-columns: 1fr 1fr;  /* To svarknapper ved siden af hinanden */
     gap: 0.75rem;
     margin-bottom: 1.5rem;
 }
@@ -292,14 +327,20 @@ main {
     font-weight: 700;
 }
 
+/* De andre fund som kort i stedet for en almindelig liste */
 .andre-match {
     text-align: left;
-    padding-left: 1.5rem;
+    list-style-position: inside;
+    padding-left: 0;
     margin-bottom: 1.5rem;
 }
 
 .andre-match li {
+    padding: 0.75rem 1rem;
     margin-bottom: 0.5rem;
+    background-color: var(--hvid);
+    border-radius: 12px;
+    box-shadow: var(--skygge);
 }
 
 /* ===== DIAGRAMMER =====
@@ -307,7 +348,7 @@ main {
    for at bruge højden herunder. */
 .diagram-boks {
     position: relative;
-    height: 300px;
+    height: 400px;
     margin: 1.5rem 0;
     padding: 1rem;
     background-color: var(--hvid);
@@ -388,11 +429,20 @@ form .knap {
 }
 
 /* ===== FILTRE PÅ "ALLE STEDER" ===== */
+/* To kolonner: label til venstre, felt til højre */
 .filtre {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 1rem;
     padding: 1rem;
     background-color: var(--hvid);
     border-radius: var(--rund);
     box-shadow: var(--skygge);
+}
+
+.filtre label {
+    margin-top: 0;
 }
 
 #antal-steder {
@@ -405,7 +455,7 @@ form .knap {
 .steder-liste {
     list-style: none;
     display: grid;
-    grid-template-columns: 1fr;  /* Én kolonne på mobil */
+    grid-template-columns: 1fr 1fr;  /* To steder pr. række */
     gap: 1rem;
 }
 
@@ -444,6 +494,12 @@ form .knap {
     font-family: var(--skrift-overskrift);
     font-size: 1.2rem;
     font-weight: 700;
+}
+
+/* ===== "VIS MERE"-KNAP PÅ "ALLE STEDER" ===== */
+.vis-mere-boks {
+    text-align: center;
+    margin-top: 1.5rem;
 }
 
 /* ===== SAMMENLIGNING: BMO MOD COMMUNITY ===== */
@@ -487,26 +543,31 @@ form .knap {
     overflow-x: auto;            /* Lange formler kan scrolles på mobil */
 }
 
-/* ===== FOOTER ===== */
-.bund {
-    margin-top: 3rem;
-    padding: 2rem 1rem;
-    background-color: var(--orange);
-    color: var(--brun);
+/* Nøgletal */
+.noegletal {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.noegletal li {
+    flex: 1 1 140px;
+    padding: 1rem;
+    background-color: var(--hvid);
+    border-radius: var(--rund);
+    box-shadow: var(--skygge);
     text-align: center;
 }
 
-.bund a {
-    color: var(--brun);
+.noegletal .tal {
+    display: block;
+    font-family: var(--skrift-overskrift);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--orange-moerk);
 }
 
-.bund p {
-    margin-bottom: 0.25rem;
-}
-
-/* =========================================================
-   STØRRE SKÆRME (tablet og computer, fra 768px)
-   ========================================================= */
 /* ===== BOLLEJAGTEN ===== */
 .lille-tekst {
     font-size: 0.9rem;
@@ -525,20 +586,6 @@ form .knap {
 
 .afslut-boks p {
     font-weight: 600;
-}
-
-/* De andre fund som kort i stedet for en almindelig liste */
-.andre-match {
-    list-style-position: inside;
-    padding-left: 0;
-}
-
-.andre-match li {
-    padding: 0.75rem 1rem;
-    margin-bottom: 0.5rem;
-    background-color: var(--hvid);
-    border-radius: 12px;
-    box-shadow: var(--skygge);
 }
 
 /* ===== BMO-KORTET ===== */
@@ -570,7 +617,7 @@ form .knap {
     color: var(--hvid);
 }
 
-/* Filtrene står ved siden af hinanden og bryder pænt på mobilen */
+/* Filtrene står ved siden af hinanden og bryder pænt, når der ikke er plads */
 .kort-filtre {
     display: flex;
     flex-wrap: wrap;
@@ -601,7 +648,7 @@ form .knap {
 /* Selve kortet */
 .kort {
     width: 100%;
-    height: 450px;               /* Leaflet SKAL have en højde, ellers er kortet usynligt */
+    height: 600px;               /* Leaflet SKAL have en højde, ellers er kortet usynligt */
     margin: 1rem 0;
     border: 3px solid var(--orange);
     border-radius: var(--rund);
@@ -609,14 +656,20 @@ form .knap {
     z-index: 0;                  /* Holder kortet under menuen */
 }
 
-/* Nålen: en rund prik med en ost i midten */
+/* Nålen: en rund prik med en bolle med ost i midten */
 .bolle-naal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     border: 2px solid var(--hvid);
     border-radius: 50%;
     box-shadow: var(--skygge);
-    font-size: 16px;
-    line-height: 28px;
-    text-align: center;
+}
+
+/* Billedet af bollen med ost inde i nålen */
+.bolle-naal img {
+    width: 28px;
+    height: 28px;
 }
 
 /* Farven viser BMO-scoren – bruges både på nålene og i forklaringen */
@@ -666,77 +719,145 @@ form .knap {
     font-weight: 700;
     color: var(--orange-moerk);
 }
-/* ===== NØGLETAL PÅ "DET NØRDEDE HJØRNE" ===== */
-.noegletal {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
+
+/* ===== FOOTER ===== */
+.bund {
+    margin-top: 3rem;
+    padding: 2rem 1rem;
+    background-color: var(--orange);
+    color: var(--brun);
+    text-align: center;
 }
 
-.noegletal li {
-    flex: 1 1 140px;
+.bund a {
+    color: var(--brun);
+}
+
+.bund p {
+    margin-bottom: 0.25rem;
+}
+
+/* =========================================================
+   MOBILTELEFON (skærme op til 767px)
+   Her overskriver vi kun det, der skal være anderledes på en lille skærm.
+   ========================================================= */
+/* Teksten, man kan kopiere efter "Del din jagt" */
+.del-tekst {
     padding: 1rem;
     background-color: var(--hvid);
+    border: 2px dashed var(--orange);
     border-radius: var(--rund);
-    box-shadow: var(--skygge);
-    text-align: center;
+    font-weight: 600;
 }
 
-.noegletal .tal {
-    display: block;
-    font-family: var(--skrift-overskrift);
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--orange-moerk);
+/* ===== BOLLE-REGN PÅ FORSIDEN ===== */
+/* Et lag, der dækker hele skærmen og ligger bag alt indhold */
+.bolle-regn {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;        /* Man kan klikke "igennem" regnen */
+    z-index: -1;                 /* Bag teksten og knapperne */
 }
 
-/* ===== "VIS MERE"-KNAP PÅ "ALLE STEDER" ===== */
-.vis-mere-boks {
-    text-align: center;
-    margin-top: 1.5rem;
+.regn-bolle {
+    position: absolute;
+    top: -80px;
+    opacity: 0.45;               /* Svag, så teksten stadig er nem at læse */
+    animation-name: fald;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
 }
 
-/* ===== STØRRE SKÆRME ===== */
-@media (min-width: 768px) {
+/* Faldet: fra over skærmen til under skærmen, mens bollen drejer en omgang */
+@keyframes fald {
+    from {
+        top: -80px;
+        transform: rotate(0deg);
+    }
+    to {
+        top: 100%;
+        transform: rotate(360deg);
+    }
+}
 
+/* Har brugeren slået animationer fra på sin telefon/computer, regner det ikke */
+@media (prefers-reduced-motion: reduce) {
+    .bolle-regn {
+        display: none;
+    }
+}
+@media (max-width: 767px) {
+    /* Forsiden: mindre tekst, så den passer til en telefon */
+    #forside {
+        max-width: 960px;            /* Bredere end de andre sektioner */
+        text-align: center;
+        padding: 1.5rem 0;
+    }
+
+    #forside .lille-overskrift {
+        font-size: 0.95rem;
+    }
+
+    #forside h1 {
+        font-size: 5rem;
+        margin-bottom: 1rem;
+    }
+
+    #forside p {
+        font-size: 1.35rem;
+        font-weight: 600;
+    }
+
+    #forside .knap {
+        font-size: 1.5rem;
+        padding: 0.85rem 2.5rem;
+        margin: 0.5rem 0;
+    }
+
+    #forside .lille-tekst {
+        font-size: 1rem;
+    }
+
+    /* Logo over menuen i stedet for ved siden af */
     .top {
-        flex-direction: row;
-        justify-content: space-between;
-        padding: 1rem 2rem;
+        flex-direction: column;
+        padding: 1rem;
     }
 
     h1 {
-        font-size: 3rem;
+        font-size: 2.2rem;
     }
 
-    /* To svarknapper ved siden af hinanden */
+    /* Én svarknap pr. række */
     .svar-muligheder {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: 1fr;
     }
 
-    /* Filtrene på to kolonner */
+    /* Filtrene under hinanden: label over feltet */
     .filtre {
-        display: grid;
-        grid-template-columns: auto 1fr;
-        align-items: center;
-        column-gap: 1rem;
+        display: block;
     }
 
     .filtre label {
-        margin-top: 0;
+        display: block;
+        margin-top: 0.5rem;
     }
 
-    /* To steder pr. række */
+    /* Ét sted pr. række */
     .steder-liste {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: 1fr;
     }
 
     .diagram-boks {
-        height: 400px;
+        height: 300px;
     }
 
     .kort {
-        height: 600px;
+        height: 450px;
     }
 }
+
