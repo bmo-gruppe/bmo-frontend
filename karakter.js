@@ -1,14 +1,7 @@
-// =========================================================
-// Giv din karakter – karakter.js
-// Brugeren vælger et sted og giver karakterer fra 1 til 6.
-// Karaktererne sendes til API'et med en POST-request og gemmes
-// i tabellen brugerkarakter. Bagefter vises BMO's score ved
-// siden af community'ets gennemsnit.
-// =========================================================
 
 const API_URL = "http://localhost:3000";
 
-// ===== Elementer fra HTML =====
+// HTML elementer
 const karakterForm = document.querySelector("#karakter-form");
 const stedSelect = document.querySelector("#karakter-sted");
 const bolleInput = document.querySelector("#karakter-bolle");
@@ -30,7 +23,7 @@ const communityTal = document.querySelector("#sammenligning-community");
 const sammenligningAntal = document.querySelector("#sammenligning-antal");
 
 
-// ===== HENT STEDERNE TIL DROPDOWN'EN, NÅR SIDEN ÅBNER =====
+// Hent stederne til dropdown når siden pbner
 fetch(API_URL + "/steder?sorter=navn")
     .then((response) => response.json())
     .then((steder) => {
@@ -47,7 +40,7 @@ fetch(API_URL + "/steder?sorter=navn")
     });
 
 
-// ===== SEND KARAKTEREN (POST) =====
+// Send karakteren (Post)
 karakterForm.addEventListener("submit", (event) => {
     // Forhindrer browseren i at genindlæse siden, når formularen sendes
     event.preventDefault();
@@ -72,7 +65,7 @@ karakterForm.addEventListener("submit", (event) => {
     })
         .then((response) => response.json())
         .then((svar) => {
-            // API'et sender enten { besked: ... } eller { fejl: ... }
+
             if (svar.fejl) {
                 visBesked(karakterBesked, svar.fejl, "fejl");
                 return;
@@ -92,7 +85,7 @@ karakterForm.addEventListener("submit", (event) => {
 });
 
 
-// ===== SEND ET FORSLAG TIL ET NYT STED (POST) =====
+// Send et forslag til et nyt sted (Post)
 forslagForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
@@ -126,7 +119,7 @@ forslagForm.addEventListener("submit", (event) => {
 });
 
 
-// Når man vælger et sted, vises sammenligningen med det samme
+// Når man vælger et sted vises sammenligningen med det samme
 stedSelect.addEventListener("change", () => {
     if (stedSelect.value === "") {
         sammenligning.hidden = true;
@@ -136,9 +129,9 @@ stedSelect.addEventListener("change", () => {
 });
 
 
-// ===== FUNKTIONER =====
+// Funktioner:
 
-// Henter BMO's score og community'ets gennemsnit for ét sted (GET)
+// Henter BMOs score og communityets gennemsnit for et sted (Get)
 function visSammenligning(stedId) {
     fetch(API_URL + "/karakter?sted_id=" + stedId)
         .then((response) => response.json())
@@ -160,9 +153,7 @@ function visSammenligning(stedId) {
         });
 }
 
-// Viser en grøn (succes) eller rød (fejl) besked under en formular.
-// "element" er det <p>, beskeden skal stå i.
-// setAttribute erstatter hele class-attributten, fx "besked fejl"
+// Viser en grøn succes eller rød fejl besked under en formular.
 function visBesked(element, tekst, type) {
     element.textContent = tekst;
     element.setAttribute("class", "besked " + type);

@@ -1,14 +1,7 @@
-// =========================================================
-// Alle steder – steder.js
-// Viser listen med steder og filtrene.
-// Filtrene sendes til API'et som query-parametre, fx
-//   /steder?soeg=bager&by=Nørrebro&sorter=pris_bmo
-// =========================================================
-
 const API_URL = "http://localhost:3000";
 
 
-// ===== Elementer fra HTML =====
+// Elementer fra HTML
 const filterForm = document.querySelector("#filter-form");
 const soegInput = document.querySelector("#soeg");
 const bydelSelect = document.querySelector("#filter-bydel");
@@ -18,25 +11,21 @@ const antalSteder = document.querySelector("#antal-steder");
 const stederListe = document.querySelector("#steder-liste");
 const visMereKnap = document.querySelector("#vis-mere");
 
-// Hvor mange steder der vises fra start, og hvor mange flere pr. klik
+// Hvor mange steder der vises fra start og hvor mange flere pr. klik
 const ANTAL_FRA_START = 4;
 const ANTAL_PR_KLIK = 8;
 
-// Gemmer de steder, API'et har sendt, så "Vis mere" ikke skal hente dem igen
+// Gemmer de steder, API'et har sendt så "Vis mere" ikke skal hente dem igen
 let alleSteder = [];
 let antalVist = ANTAL_FRA_START;
 
-
-// ===== HENT DATA, NÅR SIDEN ÅBNER =====
+// Hent data når siden åbner
 fyldDropdown("/byer", "By", bydelSelect);
 fyldDropdown("/oste", "Oste_type", filterOstSelect);
 hentSteder();
 
-
-// ===== FUNKTIONER =====
-
-// Henter en liste fra API'et og sætter den ind i en dropdown.
-// Bruges både til bydele (/byer) og ostetyper (/oste)
+// Funktioner
+// Henter en liste fra API'et og sætter den ind i en dropdown
 function fyldDropdown(endpoint, kolonne, select) {
     fetch(API_URL + endpoint)
         .then((response) => response.json())
@@ -58,7 +47,6 @@ function hentSteder() {
     let url = API_URL + "/steder?sorter=" + sorteringSelect.value;
 
     // Hvert filter sendes kun med, hvis brugeren har valgt eller skrevet noget.
-    // encodeURIComponent gør tegn som mellemrum, æ, ø, å og & sikre i en URL
     if (soegInput.value !== "") {
         url += "&soeg=" + encodeURIComponent(soegInput.value);
     }
@@ -75,8 +63,7 @@ function hentSteder() {
         .then((response) => response.json())
         .then((steder) => {
             alleSteder = steder;
-            antalVist = ANTAL_FRA_START;   // Nyt filter = start forfra med de 4 bedste
-            visListe();
+            antalVist = ANTAL_FRA_START;
         })
         .catch((fejl) => {
             console.log(fejl);
@@ -85,12 +72,11 @@ function hentSteder() {
 }
 
 // Laver ét <li class="sted-kort"> pr. sted med DOM-elementer.
-// Kun de første "antalVist" steder vises
 function visListe() {
     // Tøm listen, før de nye steder sættes ind
     stederListe.innerHTML = "";
 
-    // Sorterer man efter KIT-score, viser kortene KIT-scoren
+    // Sorterer man efter KIT-score viser kortene KIT-scoren
     const visKit = sorteringSelect.value === "kit_score";
 
     // Hvor mange steder der faktisk vises: antalVist, men aldrig flere end der er
@@ -147,7 +133,7 @@ function visListe() {
         antalSteder.textContent = "Viser " + antalPaaSiden + " af " + alleSteder.length + " steder";
     }
 
-    // Knappen skjules, når alle steder er vist
+    // Knappen skjules når alle steder er vist
     if (antalPaaSiden < alleSteder.length) {
         visMereKnap.hidden = false;
     } else {
@@ -160,13 +146,12 @@ function formaterScore(score) {
     return Number(score).toFixed(1).replace(".", ",");
 }
 
+// Eventlisteners
 
-// ===== EVENT LISTENERS =====
-
-// Søgefeltet: søg, mens man skriver
+// Søgefeltet: søg mens man skriver
 soegInput.addEventListener("input", hentSteder);
 
-// Dropdowns: hent igen, når man vælger noget nyt
+// Dropdowns: hent igen når man vælger noget nyt
 bydelSelect.addEventListener("change", hentSteder);
 filterOstSelect.addEventListener("change", hentSteder);
 sorteringSelect.addEventListener("change", hentSteder);
@@ -177,7 +162,7 @@ visMereKnap.addEventListener("click", () => {
     visListe();
 });
 
-// Trykker man Enter i søgefeltet, må siden ikke genindlæses
+// Trykker man Enter i søgefeltet må siden ikke genindlæses
 filterForm.addEventListener("submit", (event) => {
     event.preventDefault();
 });

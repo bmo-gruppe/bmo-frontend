@@ -1,9 +1,3 @@
-// =========================================================
-// Det nørdede hjørne – noerdet.js
-// Henter statistik fra vores API (beregnet i MySQL med
-// COUNT, AVG og GROUP BY) og viser den med Chart.js.
-// =========================================================
-
 const API_URL = "http://localhost:3000";
 
 // BMO's farver (Chart.js kan ikke læse CSS-variabler, så de står her)
@@ -12,14 +6,13 @@ const ORANGE_MOERK = "#B9480F";
 const BRUN = "#2B1A10";
 
 
-// ===== HENT DATA, NÅR SIDEN ÅBNER =====
+// Hent data når siden åbnes
 visNoegletal();
 visPrisModScore();
 visBydele();
 visOste();
 
-
-// ===== 1. NØGLETAL =====
+// Nøgletal
 function visNoegletal() {
     fetch(API_URL + "/statistik/noegletal")
         .then((response) => response.json())
@@ -35,8 +28,7 @@ function visNoegletal() {
         });
 }
 
-
-// ===== 2. PRIS MOD SCORE (scatter) =====
+// Pris mod score
 function visPrisModScore() {
     fetch(API_URL + "/statistik/pris-score")
         .then((response) => response.json())
@@ -72,7 +64,7 @@ function visPrisModScore() {
                         legend: { display: false },
                         tooltip: {
                             callbacks: {
-                                // Viser stedets navn, når man holder musen over en prik
+                                // Viser stedets navn når man holder musen over en prik
                                 label: (context) => {
                                     const punkt = context.raw;
                                     return punkt.navn + ": " + punkt.x + " kr, score " + punkt.y;
@@ -121,8 +113,7 @@ function skrivKonklusion(punkter) {
         ", mens boller til " + graense + " kr eller mere får " + dyrGennemsnit + ".";
 }
 
-
-// ===== 3. GENNEMSNIT PR. BYDEL (søjler) =====
+// Gennemsnit pr. bydel
 function visBydele() {
     fetch(API_URL + "/statistik/bydele")
         .then((response) => response.json())
@@ -162,8 +153,7 @@ function visBydele() {
         });
 }
 
-
-// ===== 4. GENNEMSNIT PR. OSTETYPE (liggende søjler) =====
+// Gennemsnit pr. ostetype
 function visOste() {
     fetch(API_URL + "/statistik/oste")
         .then((response) => response.json())
@@ -189,7 +179,7 @@ function visOste() {
                     ]
                 },
                 options: {
-                    indexAxis: "y",          // Gør søjlerne liggende, så de lange ostenavne kan læses
+                    indexAxis: "y",
                     maintainAspectRatio: false,
                     plugins: { legend: { display: false } },
                     scales: {
