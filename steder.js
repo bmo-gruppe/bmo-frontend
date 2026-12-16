@@ -64,6 +64,7 @@ function hentSteder() {
         .then((steder) => {
             alleSteder = steder;
             antalVist = ANTAL_FRA_START;
+            visListe();
         })
         .catch((fejl) => {
             console.log(fejl);

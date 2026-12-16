@@ -1,14 +1,7 @@
-/* =========================================================
-   Bolle med Ost – style.css
-   Computer først: alt herunder er til store skærme.
-   Mobiltelefonen tilpasses i @media nederst.
-   ========================================================= */
-
 /* Skrifttyper fra Google Fonts */
 @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap");
 
-/* ===== FARVER OG FASTE VÆRDIER =====
-   Ændrer I en farve her, ændres den på hele siden. */
+/* Farver og faste værdier */
 :root {
     --orange: #F2672E;          /* BMO's orange fra logoet */
     --orange-moerk: #B9480F;    /* Mørkere orange til tekst og links (bedre kontrast) */
@@ -27,14 +20,14 @@
     --skygge: 0 4px 14px rgba(43, 26, 16, 0.08);
 }
 
-/* ===== NULSTILLING ===== */
+/* Nulstilling */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
-/* Sørger for, at hidden altid skjuler – også hvis en klasse giver display */
+/* Sørger for at hidden altid skjuler – også hvis en klasse giver display */
 [hidden] {
     display: none !important;
 }
@@ -62,7 +55,7 @@ a {
     font-weight: 700;
 }
 
-/* ===== OVERSKRIFTER ===== */
+/* Overskrifter */
 h1, h2, h3 {
     font-family: var(--skrift-overskrift);
     line-height: 1.2;
@@ -96,7 +89,7 @@ p {
     margin-bottom: 0.25rem;
 }
 
-/* ===== HEADER OG MENU ===== */
+/* Header og menu */
 /* Logo til venstre og menu til højre */
 .top {
     display: flex;
@@ -141,7 +134,7 @@ p {
     color: var(--brun);
 }
 
-/* ===== SEKTIONER ===== */
+/* Sektioner */
 main {
     flex: 1;
     padding: 0 1rem;
@@ -185,7 +178,7 @@ main {
     margin-top: 0.5rem;
 }
 
-/* ===== KNAPPER ===== */
+/* Knapper */
 .knap {
     display: inline-block;
     min-height: 48px;           /* Stort nok til en finger på mobilen */
@@ -227,7 +220,7 @@ main {
     flex: 1 1 140px;            /* Knapperne deler rækken og bryder pænt på mobil */
 }
 
-/* ===== QUIZ: FREMSKRIDTSBJÆLKE ===== */
+/* QUIZ: FREMSKRIDTSBJÆLKE */
 #spoergsmaal-taeller {
     font-weight: 700;
     color: var(--graa);
@@ -251,7 +244,7 @@ main {
     transition: width 0.3s ease;
 }
 
-/* ===== QUIZ: SPØRGSMÅL OG SVAR ===== */
+/* QUIZ: SPØRGSMÅL OG SVAR */
 .spoergsmaal h2 {
     margin-bottom: 1.5rem;
 }
@@ -290,7 +283,7 @@ main {
     background-color: var(--orange-lys);
 }
 
-/* ===== RESULTAT ===== */
+/* Resultat */
 #resultat {
     text-align: center;
 }
@@ -343,7 +336,7 @@ main {
     box-shadow: var(--skygge);
 }
 
-/* ===== DIAGRAMMER =====
+/* Diagrammer
    Chart.js skal have options: { maintainAspectRatio: false }
    for at bruge højden herunder. */
 .diagram-boks {
@@ -356,7 +349,7 @@ main {
     box-shadow: var(--skygge);
 }
 
-/* ===== FAKTA-LISTE ===== */
+/* Fakta liste */
 .fakta {
     list-style: none;
     text-align: left;
@@ -376,7 +369,7 @@ main {
     border-bottom: none;
 }
 
-/* ===== FORMULARER ===== */
+/* Formularer */
 form {
     display: flex;
     flex-direction: column;
@@ -428,7 +421,7 @@ form .knap {
     color: var(--roed);
 }
 
-/* ===== FILTRE PÅ "ALLE STEDER" ===== */
+/* FILTRE PÅ "ALLE STEDER" */
 /* To kolonner: label til venstre, felt til højre */
 .filtre {
     display: grid;
@@ -451,7 +444,7 @@ form .knap {
     margin-top: 1rem;
 }
 
-/* ===== LISTE OVER STEDER ===== */
+/* Liste over steder */
 .steder-liste {
     list-style: none;
     display: grid;
@@ -496,13 +489,13 @@ form .knap {
     font-weight: 700;
 }
 
-/* ===== "VIS MERE"-KNAP PÅ "ALLE STEDER" ===== */
+/* "vis mere" knap på "Alle steder" */
 .vis-mere-boks {
     text-align: center;
     margin-top: 1.5rem;
 }
 
-/* ===== SAMMENLIGNING: BMO MOD COMMUNITY ===== */
+/* Sammenligning: BMO mod community */
 .sammenligning {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -532,7 +525,7 @@ form .knap {
     color: var(--graa);
 }
 
-/* ===== DET NØRDEDE HJØRNE ===== */
+/* Det nørdede hjørne */
 .formel {
     padding: 1rem;
     background-color: var(--hvid);
@@ -568,7 +561,7 @@ form .knap {
     color: var(--orange-moerk);
 }
 
-/* ===== BOLLEJAGTEN ===== */
+/* Bollejagten */
 .lille-tekst {
     font-size: 0.9rem;
     color: var(--graa);
@@ -588,7 +581,7 @@ form .knap {
     font-weight: 600;
 }
 
-/* ===== BMO-KORTET ===== */
+/* BMO kortet */
 .kort-sektion {
     max-width: 1000px;           /* Kortet må gerne være bredere end teksten */
 }
@@ -720,7 +713,7 @@ form .knap {
     color: var(--orange-moerk);
 }
 
-/* ===== FOOTER ===== */
+/* Footer */
 .bund {
     margin-top: 3rem;
     padding: 2rem 1rem;
@@ -737,10 +730,8 @@ form .knap {
     margin-bottom: 0.25rem;
 }
 
-/* =========================================================
-   MOBILTELEFON (skærme op til 767px)
-   Her overskriver vi kun det, der skal være anderledes på en lille skærm.
-   ========================================================= */
+/* MOBILTELEFON (skærme op til 767px)
+   Her overskriver vi kun det, der skal være anderledes på en lille skærm */
 /* Teksten, man kan kopiere efter "Del din jagt" */
 .del-tekst {
     padding: 1rem;
@@ -750,7 +741,7 @@ form .knap {
     font-weight: 600;
 }
 
-/* ===== BOLLE-REGN PÅ FORSIDEN ===== */
+/* Bolleregn på forsiden  */
 /* Et lag, der dækker hele skærmen og ligger bag alt indhold */
 .bolle-regn {
     position: fixed;
@@ -803,7 +794,7 @@ form .knap {
     }
 
     #forside h1 {
-        font-size: 5rem;
+        font-size: 3.2rem;
         margin-bottom: 1rem;
     }
 
